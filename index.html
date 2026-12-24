@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avaibe – Team Insights</title>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.27.0/lib/msal-browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f5f4f9;--card:#fff;--ink:#15121c;--ink2:#3d3747;--muted:#726c80;--line:#ebe8f1;--line2:#f2f0f6;--p:#8000ff;--p2:#6a00d6;--p-soft:#f3ebff;--p-line:#e2d1ff;
+  --green:#0f9d58;--green-bg:#e6f6ee;--g2:#34c77b;--amber:#c27400;--amber-bg:#fff4df;--a2:#ffb020;--red:#d93025;--red-bg:#fdecea;--r2:#ff5a4e;--blue:#2563eb;--blue-bg:#e6eeff;--b2:#5b8cff;--cyan:#0ea5b7;
+  --shadow:0 1px 2px rgba(20,10,40,.04),0 4px 14px rgba(20,10,40,.05);--shadow-h:0 2px 4px rgba(20,10,40,.05),0 12px 28px rgba(60,20,120,.10);--r:16px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.45 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.tnum,td.num{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 28px;height:62px;background:#0e0b14;color:#fff;position:sticky;top:0;z-index:20}
+.brandrow{display:flex;align-items:center;gap:22px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}.brand svg{width:26px;height:26px}
+.brand small{font-weight:500;font-size:12px;color:#a9a3b6;border-left:1px solid #2c2636;padding-left:10px;margin-left:2px}
+nav.tabs{display:flex;gap:4px}
+nav.tabs a{position:relative;padding:8px 14px;border-radius:9px;color:#b9b2c7;text-decoration:none;font-weight:600;font-size:13.5px;transition:.2s}
+nav.tabs a:hover{color:#fff;background:#1d1726}nav.tabs a.on{color:#fff;background:#251c33}
+nav.tabs a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-12px;height:3px;border-radius:3px 3px 0 0;background:var(--p);animation:grow .35s ease}
+.right{display:flex;align-items:center;gap:10px}.upd{font-size:12px;color:#8f88a0;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.upd i{width:7px;height:7px;border-radius:50%;background:var(--g2);animation:ping 2s infinite}.upd.stale i{background:var(--a2);animation:none}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 13px;cursor:pointer;transition:.15s}
+button:hover{border-color:#d6d1e0}button.primary{background:var(--p);color:#fff;border-color:var(--p);font-weight:600;box-shadow:0 4px 14px rgba(128,0,255,.25)}button.primary:hover{background:var(--p2)}
+button:disabled{opacity:.55;cursor:not-allowed}
+header button{background:#1d1726;border-color:#2c2636;color:#ddd7e8}
+main{padding:24px 28px 40px;max-width:1360px;margin:0 auto}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:12px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.signin{padding:36px 40px;max-width:430px;animation:rise .5s ease both}.signin svg{width:52px;height:52px}.signin h2{margin:6px 0}.signin p{color:var(--muted);margin:0 0 20px}.signin button{width:100%;height:46px;font-size:15px}
+.muted{color:var(--muted)}.small{font-size:12px}
+.err{background:var(--red-bg);color:var(--red);padding:12px 16px;border-radius:12px;margin-bottom:14px;border:1px solid #f8c9c4}
+.info{background:var(--p-soft);color:#4a2a80;border:1px solid var(--p-line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.warnbox{background:var(--amber-bg);color:#7a4a00;border:1px solid #f6dca8;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+/* toolbar */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:none;background:transparent;padding:7px 13px;border-radius:8px;font-weight:600;font-size:13px;color:var(--muted)}.seg button.on{background:var(--ink);color:#fff}
+.sel{font:inherit;height:36px;border:1px solid var(--line);border-radius:10px;padding:0 30px 0 11px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23726c80' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;appearance:none;font-size:13px;font-weight:600;color:var(--ink2)}
+.sources{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.src i{width:7px;height:7px;border-radius:50%;background:var(--g2)}.src.bad i{background:var(--r2)}.src.stale i{background:var(--a2)}.src.off i{background:#cfc9d9}
+/* hero */
+.hero{position:relative;border-radius:22px;color:#fff;overflow:hidden;padding:24px 26px;margin-bottom:18px;background:radial-gradient(900px 300px at 0% 0%,#3a1170 0%,transparent 60%),radial-gradient(700px 300px at 100% 100%,#24104a 0%,transparent 60%),#120c1c;box-shadow:0 10px 30px rgba(30,10,60,.18);animation:rise .5s ease both}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,#000,transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cdb5ff;background:rgba(128,0,255,.18);border:1px solid rgba(178,128,255,.28);padding:4px 11px;border-radius:999px}
+.hero h2{font-size:24px;letter-spacing:-.02em;margin:10px 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.kpi{padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);transition:.2s}
+.kpi:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+.kpi .n{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11.5px;color:#b5adc6;font-weight:500;margin-top:2px}
+.kpi .d{font-size:11.5px;font-weight:700;margin-top:6px}.up{color:#5fe3a0}.down{color:#ff8a80}.flat{color:#b5adc6}
+/* insights */
+.insights{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:18px}
+.ins{display:flex;gap:12px;padding:14px 16px;animation:rise .45s ease both}
+.ins .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.ins.bad .ic{background:var(--red-bg);color:var(--red)}.ins.warn .ic{background:var(--amber-bg);color:var(--amber)}.ins.good .ic{background:var(--green-bg);color:var(--green)}.ins.info .ic{background:var(--p-soft);color:var(--p2)}
+.ins b{display:block;font-size:13.5px;margin-bottom:2px}.ins span{font-size:12.5px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}.g2e{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.panel{padding:16px 18px}.panel h3{font-size:13.5px;margin:0 0 12px;font-weight:650;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.chartbox{position:relative;height:260px}
+h2.sec{font-size:16px;margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+/* tables */
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{font-size:11px;color:var(--muted);font-weight:600;background:#fbfafd;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;position:sticky;top:0;z-index:1}
+th.grp{cursor:default;text-align:center;border-bottom:none;color:var(--p2);background:#f8f4ff}
+tbody tr{transition:background .15s}tbody tr:hover{background:#fcfbfe}tr:last-child td{border-bottom:none}
+td.wrap{white-space:normal;max-width:380px}
+.who{display:flex;align-items:center;gap:10px;cursor:pointer}.who b{font-weight:650}.who:hover b{color:var(--p2)}
+.av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:12px;color:hsl(var(--h) 55% 32%);background:hsl(var(--h) 85% 93%)}
+.mini{display:inline-block;width:56px;height:6px;border-radius:9px;background:var(--line2);vertical-align:middle;margin-right:7px;overflow:hidden;position:relative}
+.mini i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--p)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pill.g{color:var(--green);background:var(--green-bg)}.pill.a{color:var(--amber);background:var(--amber-bg)}.pill.r{color:var(--red);background:var(--red-bg)}.pill.n{color:var(--muted);background:#f1eff5}.pill.b{color:var(--blue);background:var(--blue-bg)}.pill.p{color:var(--p2);background:var(--p-soft)}
+.dlt{font-size:11px;font-weight:700;margin-left:4px}.dlt.up{color:var(--green)}.dlt.down{color:var(--red)}
+.zero{color:#c4bfcf}
+.sprint{padding:14px 16px;margin-bottom:10px}.sprint .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bigbar{height:10px;border-radius:99px;background:var(--line2);overflow:hidden;display:flex;margin:10px 0 6px}
+.bigbar i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.note{display:flex;gap:10px;background:var(--p-soft);color:#4a2a80;border:1px solid var(--p-line);border-radius:12px;padding:12px 14px;font-size:12.5px;margin:18px 0 0}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(14,11,20,.35);z-index:30;animation:fade .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,96vw);background:var(--bg);z-index:31;overflow:auto;box-shadow:-20px 0 40px rgba(20,10,40,.2);animation:slide .3s cubic-bezier(.2,.8,.2,1)}
+.drawer .dh{position:sticky;top:0;background:#120c1c;color:#fff;padding:20px 22px;display:flex;gap:14px;align-items:center;z-index:2}
+.drawer .dh .av{width:46px;height:46px;font-size:15px}.drawer .dh h3{margin:0;font-size:18px}.drawer .dh button{margin-left:auto;background:#251c33;border-color:#3a3047;color:#fff}
+.drawer .db{padding:18px 22px}
+.dk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.dk .card{padding:12px}.dk .n{font-size:22px;font-weight:800}.dk .l{font-size:11.5px;color:var(--muted)}
+/* settings */
+.inp{font:inherit;height:34px;border:1px solid #dcd6e6;border-radius:9px;padding:0 10px;background:#fff;min-width:180px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,199,123,.6)}70%{box-shadow:0 0 0 8px rgba(52,199,123,0)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes fade{from{opacity:0}}@keyframes slide{from{transform:translateX(40px);opacity:.4}}
+.enter>*{animation:rise .45s ease both}.enter>*:nth-child(2){animation-delay:.05s}.enter>*:nth-child(3){animation-delay:.1s}.enter>*:nth-child(4){animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(4,1fr)}.g2,.g2e{grid-template-columns:1fr}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}header{padding:0 12px}.brand small{display:none}main{padding:16px 12px}.dk{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="logo" viewBox="0 0 1092 1092"><g fill="#8000ff"><rect x="142" y="17" width="905" height="128"/><rect x="17" y="142" width="129" height="933"/><polygon points="715,198 1057,198 1057,327 785,327 258,1072 155,997"/><rect x="929" y="198" width="128" height="742"/><rect x="713" y="632" width="134" height="133"/><rect x="590" y="942" width="343" height="133"/></g></symbol></svg>
+<header>
+  <div class="brandrow">
+    <a class="brand" href="#overview"><svg><use href="#logo"/></svg>avaibe<small>Team Insights</small></a>
+    <nav class="tabs" id="tabs" hidden><a href="#overview" data-v="overview">Overview</a><a href="#people" data-v="people">People</a><a href="#projects" data-v="projects">Projects</a><a href="#code" data-v="code">Code</a><a href="#settings" data-v="settings">Settings</a></nav>
+  </div>
+  <div class="right"><span class="upd" id="upd"></span><button id="refreshBtn" hidden>↻ Refresh</button><button id="signOutBtn" hidden>Sign out</button></div>
+</header>
+<main id="app">
+  <div class="center"><div class="card signin"><svg><use href="#logo"/></svg><h2>Team Insights</h2><p>Sign in with your Avaibe Microsoft account. Only managers can see this dashboard.</p><button class="primary" id="signInBtn">Sign in with Microsoft</button></div></div>
+</main>
+<div id="drawerRoot"></div>
+<script>
+const CONFIG = {
+  clientId: "55833e79-a769-4d81-897d-93824a9402f0",
+  tenantId: "41385911-2567-4873-bcf2-e28193046199",
+  siteHost: "avaibe1.sharepoint.com", sitePath: "/sites/AvaibeInsights", library: "Insights",
+  dataFile: "team-metrics.json", mapFile: "people-map.json",
+  managers: ["abhilash@avaibe.com", "director@avaibe.com", "sujit@avaibe.com"],
+  defaultExclude: ["hr@avaibe.com"]
+};
+const SCOPES = ["Sites.ReadWrite.All", "User.Read"];
+const GRAPH = "https://graph.microsoft.com/v1.0";
+const inIframe = window.self !== window.top;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const DAY = 864e5;
+
+/* ===== AUTH ===== */
+const pca = new msal.PublicClientApplication({ auth: { clientId: CONFIG.clientId, authority: `https://login.microsoftonline.com/${CONFIG.tenantId}`, redirectUri: location.origin + location.pathname }, cache: { cacheLocation: "localStorage" } });
+async function getToken() {
+  const account = pca.getActiveAccount() || pca.getAllAccounts()[0];
+  if (!account) throw new Error("not-signed-in");
+  pca.setActiveAccount(account);
+  try { return (await pca.acquireTokenSilent({ scopes: SCOPES, account })).accessToken; }
+  catch (e) { if (e instanceof msal.InteractionRequiredAuthError) { if (inIframe) return (await pca.acquireTokenPopup({ scopes: SCOPES, account })).accessToken; await pca.acquireTokenRedirect({ scopes: SCOPES, account }); } throw e; }
+}
+async function G(path, token, opts = {}) {
+  const r = await fetch(path.startsWith("http") ? path : GRAPH + path, { ...opts, headers: { Authorization: "Bearer " + token, ...(opts.headers || {}) } });
+  if (!r.ok) { let m = r.status + ""; try { m += " – " + ((await r.json()).error?.message || ""); } catch {} const e = new Error(m); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+
+/* ===== STATE ===== */
+const S = { data: null, map: { people: {}, exclude: [...CONFIG.defaultExclude], extraNames: {} }, driveId: null, period: 30, subtasks: true, project: "", sort: "done", sortDir: -1, view: "overview", charts: [] };
+try { S.period = +localStorage.getItem("ti.period") || 30; S.subtasks = localStorage.getItem("ti.sub") !== "0"; } catch {}
+
+async function load() {
+  $("upd").innerHTML = '<i></i>Loading…';
+  let token;
+  try { token = await getToken(); } catch (e) { if (e.message === "not-signed-in") return showSignIn(); return fail(e.message); }
+  try {
+    const site = await G(`/sites/${CONFIG.siteHost}:${CONFIG.sitePath}`, token);
+    const drives = (await G(`/sites/${site.id}/drives`, token)).value || [];
+    S.driveId = (drives.find((d) => d.name === CONFIG.library) || drives[0]).id;
+    const file = async (n) => { try { return await G(`/drives/${S.driveId}/root:/${n}:/content`, token); } catch (e) { if (e.status === 404) return null; throw e; } };
+    const [data, map] = await Promise.all([file(CONFIG.dataFile), file(CONFIG.mapFile)]);
+    if (map) S.map = { people: {}, exclude: [], extraNames: {}, ...map };
+    if (!data) return fail("No data yet. The collector hasn't run, or hasn't written its first report.", "info");
+    S.data = data; build(); render();
+  } catch (e) {
+    if (e.status === 403 || e.status === 404) return fail("You don't have access to Team Insights. It's limited to Avaibe managers.");
+    fail("Couldn't load data: " + e.message);
+  }
+}
+function fail(m, cls = "err") { $("app").innerHTML = `<div class="${cls}">${esc(m)}</div>`; $("upd").textContent = ""; }
+
+/* ===== IDENTITY MATCHING ===== */
+const norm = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+const toks = (s) => norm(s).split(" ").filter((t) => t.length > 1);
+function nameScore(a, b) {
+  const A = toks(a), B = toks(b); if (!A.length || !B.length) return 0;
+  if (norm(a).replace(/ /g, "") === norm(b).replace(/ /g, "")) return 1;
+  const hit = A.filter((t) => B.some((u) => u === t || (t.length > 3 && u.startsWith(t)) || (u.length > 3 && t.startsWith(u)))).length;
+  return A[0] === B[0] ? 0.6 + 0.4 * hit / Math.max(A.length, B.length) : hit ? 0.4 * hit / Math.max(A.length, B.length) : 0;
+}
+let P = [];   // people: {key,name,email,jira:Set,gh:Set,emails:Set}
+function build() {
+  const d = S.data, map = S.map.people || {};
+  const ms = (d.people || []).map((u) => ({ key: u.email, name: u.name, email: u.email, title: u.title, dept: u.dept, jira: new Set(map[u.email]?.jira || []), gh: new Set((map[u.email]?.github || []).map((x) => x.toLowerCase())), emails: new Set([u.email]), ms: true }));
+  const byKey = Object.fromEntries(ms.map((p) => [p.key, p]));
+  const mapped = new Set(Object.values(map).flatMap((m) => [...(m.jira || []), ...(m.github || []).map((x) => "gh:" + x.toLowerCase())]));
+  const ignored = new Set(Object.values(map).flatMap((m) => m.ignore || []));
+  // Jira identities
+  const ju = {}; for (const i of d.jira?.issues || []) if (i.a) ju[i.a] = i.an; for (const w of d.jira?.worklogs || []) if (w.a) ju[w.a] = w.an;
+  const extras = [];
+  for (const [id, nm] of Object.entries(ju)) {
+    if (mapped.has(id)) continue;
+    let best = null, sc = 0; for (const p of ms) { const s = Math.max(nameScore(nm, p.name), nameScore(nm, p.email.split("@")[0])); if (s > sc) { sc = s; best = p; } }
+    if (best && sc >= 0.6 && !ignored.has(id)) { best.jira.add(id); best.auto = true; }
+    else { const k = "jira:" + id; extras.push({ key: k, name: S.map.extraNames?.[k] || nm, email: "", jira: new Set([id]), gh: new Set(), emails: new Set(), ms: false }); }
+  }
+  // GitHub identities
+  const gu = {}; for (const c of d.github?.commits || []) { const k = (c.login || c.email || c.name || "").toLowerCase(); if (k) gu[k] ||= { login: c.login, email: c.email, name: c.name }; }
+  for (const pr of d.github?.prs || []) if (pr.login) gu[pr.login.toLowerCase()] ||= { login: pr.login, email: "", name: "" };
+  for (const [k, g] of Object.entries(gu)) {
+    if (mapped.has("gh:" + k)) continue;
+    let best = g.email && byKey[g.email]; let sc = best ? 1 : 0;
+    if (!best) for (const p of [...ms, ...extras]) { const s = Math.max(nameScore(g.name, p.name), nameScore(g.login, p.name), nameScore(g.login, (p.email || "").split("@")[0])); if (s > sc) { sc = s; best = p; } }
+    if (best && sc >= 0.6) { best.gh.add(k); best.auto = true; }
+    else { const ex = extras.find((x) => x.key === "gh:" + k); if (!ex) extras.push({ key: "gh:" + k, name: S.map.extraNames?.["gh:" + k] || g.name || g.login || k, email: "", jira: new Set(), gh: new Set([k]), emails: new Set(), ms: false }); }
+  }
+  const excl = new Set([...(S.map.exclude || [])]);
+  P = [...ms, ...extras].filter((p) => !excl.has(p.key));
+  P.forEach((p, i) => p.i = i);
+}
+const ghKey = (c) => (c.login || c.email || c.name || "").toLowerCase();
+const personOf = { jira: (id) => P.find((p) => p.jira.has(id)), gh: (k) => P.find((p) => p.gh.has(k)), email: (e) => P.find((p) => p.emails.has(e)) };
+
+/* ===== METRICS ===== */
+const doneAt = (i) => i.cat === "done" ? Date.parse(i.resolved || i.catChanged || i.created) : null;
+function range(off = 0) { const e = Date.now() - off * S.period * DAY, s = e - S.period * DAY; return [s, e]; }
+function issuesF() { return (S.data.jira?.issues || []).filter((i) => (S.subtasks || !i.sub) && (!S.project || i.project === S.project)); }
+function metricsFor(p, [s, e]) {
+  const d = S.data, iss = issuesF(), inR = (t) => t >= s && t < e;
+  const mine = p ? iss.filter((i) => i.a && p.jira.has(i.a)) : iss;
+  const done = mine.filter((i) => { const t = doneAt(i); return t && inR(t); });
+  const lead = done.map((i) => (doneAt(i) - Date.parse(i.created)) / DAY).filter((x) => x >= 0);
+  const open = mine.filter((i) => i.cat !== "done");
+  const now = Date.now();
+  const wl = (d.jira?.worklogs || []).filter((w) => (!p || p.jira.has(w.a)) && inR(Date.parse(w.started)));
+  const repoOk = () => true;
+  const commits = (d.github?.commits || []).filter((c) => (!p || p.gh.has(ghKey(c))) && inR(Date.parse(c.date)) && repoOk(c));
+  const prs = d.github?.prs || [];
+  const prOpen = prs.filter((x) => (!p || p.gh.has((x.login || "").toLowerCase())) && inR(Date.parse(x.created)));
+  const prMerged = prs.filter((x) => (!p || p.gh.has((x.login || "").toLowerCase())) && x.merged && inR(Date.parse(x.merged)));
+  const reviews = p ? prs.filter((x) => inR(Date.parse(x.created)) && (x.reviewers || []).some((r) => p.gh.has(r.toLowerCase()))) : [];
+  const rt = prOpen.filter((x) => x.firstReview).map((x) => (Date.parse(x.firstReview) - Date.parse(x.created)) / 3600e3);
+  const shifts = (d.shifts || []).filter((x) => (!p || p.emails.has(x.email)) && inR(Date.parse(x.day + "T12:00:00+04:00")));
+  const onClock = shifts.reduce((t, x) => t + x.workedMs, 0);
+  return {
+    done: done.length, doneList: done, bugsDone: done.filter((i) => i.type === "Bug").length,
+    lead: lead.length ? lead.reduce((a, b) => a + b, 0) / lead.length : null,
+    wip: open.filter((i) => i.cat === "indeterminate").length, todo: open.filter((i) => i.cat === "new").length,
+    overdue: open.filter((i) => i.due && Date.parse(i.due + "T23:59:59+04:00") < now).length,
+    stuck: open.filter((i) => i.cat === "indeterminate" && i.catChanged && now - Date.parse(i.catChanged) > 7 * DAY).length,
+    openList: open, hours: wl.reduce((t, w) => t + w.secs, 0) / 3600,
+    commits: commits.length, commitList: commits, prs: prOpen.length, merged: prMerged.length, reviews: reviews.length, reviewH: rt.length ? rt.reduce((a, b) => a + b, 0) / rt.length : null,
+    clockH: onClock / 3600e3, days: shifts.length, perDay: shifts.length ? onClock / 3600e3 / shifts.length : null, breakH: shifts.reduce((t, x) => t + x.breakMs, 0) / 3600e3
+  };
+}
+function m365For(p) { const m = S.data.m365 || {}; const T = m[S.period <= 7 ? "D7" : S.period <= 30 ? "D30" : "D90"] || {}; if (!p) { const t = {}; for (const v of Object.values(T)) for (const [k, n] of Object.entries(v)) t[k] = (t[k] || 0) + n; return t; } for (const e of p.emails) if (T[e]) return T[e]; return null; }
+const pctDelta = (a, b) => b ? Math.round((a - b) / b * 100) : (a ? null : 0);
+
+/* ===== RENDER ===== */
+const fmt1 = (n) => n == null ? "—" : (Math.round(n * 10) / 10).toLocaleString();
+const fmt0 = (n) => n == null ? "—" : Math.round(n).toLocaleString();
+const hueOf = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+const ini = (n) => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const av = (p) => `<span class="av" style="--h:${hueOf(p.name)}">${esc(ini(p.name))}</span>`;
+function delta(a, b, goodUp = true) { const d = pctDelta(a, b); if (d == null || d === 0 || !isFinite(d)) return ""; const up = d > 0; return `<span class="dlt ${up === goodUp ? "up" : "down"}">${up ? "▲" : "▼"}${Math.abs(d)}%</span>`; }
+
+function render() {
+  const v = ["overview", "people", "projects", "code", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview"; S.view = v;
+  document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
+  S.charts.forEach((c) => c.destroy()); S.charts = [];
+  const d = S.data, ago = Math.round((Date.now() - Date.parse(d.generatedAt)) / 60000);
+  $("upd").className = "upd" + (ago > 180 ? " stale" : ""); $("upd").innerHTML = `<i></i>Data ${ago < 1 ? "just now" : ago < 60 ? ago + " min ago" : Math.round(ago / 60) + " h ago"}`;
+  const projects = [...new Set((d.jira?.issues || []).map((i) => i.project))].filter(Boolean).sort();
+  const srcState = (k, label) => { const e = d.errors?.[k], st = d.stale?.[k]; const cls = e && !d[k] ? "bad" : st ? "stale" : d[k] ? "" : "off"; return `<span class="src ${cls}" title="${esc(e || (st ? "Showing data from " + new Date(st).toLocaleString() : ""))}"><i></i>${label}</span>`; };
+  const bar = v === "settings" ? "" : `<div class="bar">
+    <div class="seg" id="per">${[7, 30, 90].map((n) => `<button data-p="${n}" class="${S.period === n ? "on" : ""}">${n === 7 ? "7 days" : n === 30 ? "30 days" : "90 days"}</button>`).join("")}</div>
+    <select class="sel" id="proj"><option value="">All Jira projects</option>${projects.map((k) => `<option ${S.project === k ? "selected" : ""} value="${esc(k)}">${esc(k)} · ${esc((d.jira.issues.find((i) => i.project === k) || {}).projectName || "")}</option>`).join("")}</select>
+    <label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sub" ${S.subtasks ? "checked" : ""}> Count subtasks</label>
+    <div class="sources">${srcState("jira", "Jira")}${srcState("github", "GitHub")}${srcState("shifts", "Shifts")}${srcState("m365", "Microsoft 365")}</div></div>
+    ${Object.entries(d.errors || {}).filter(([k]) => !d[k] || !d.stale?.[k]).map(([k, e]) => `<div class="warnbox"><b>${esc(k)}:</b> ${esc(e)}</div>`).join("")}`;
+  const body = v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
+  $("app").innerHTML = bar + `<div class="enter">${body}</div>`;
+  document.querySelectorAll("#per button").forEach((b) => b.onclick = () => { S.period = +b.dataset.p; try { localStorage.setItem("ti.period", S.period); } catch {} render(); });
+  const pj = $("proj"); if (pj) pj.onchange = () => { S.project = pj.value; render(); };
+  const sb = $("sub"); if (sb) sb.onchange = () => { S.subtasks = sb.checked; try { localStorage.setItem("ti.sub", sb.checked ? "1" : "0"); } catch {} render(); };
+  document.querySelectorAll("[data-person]").forEach((el) => el.onclick = () => openPerson(+el.dataset.person));
+  document.querySelectorAll("th[data-s]").forEach((th) => th.onclick = () => { if (S.sort === th.dataset.s) S.sortDir *= -1; else { S.sort = th.dataset.s; S.sortDir = th.dataset.s === "name" ? 1 : -1; } render(); });
+  if (v === "overview") drawOverviewCharts();
+  if (v === "settings") bindSettings();
+}
+
+function buckets() { const n = S.period <= 7 ? 7 : S.period <= 30 ? 30 : 13, size = S.period <= 30 ? DAY : 7 * DAY, end = Date.now(); const b = []; for (let i = n - 1; i >= 0; i--) b.push([end - (i + 1) * size, end - i * size]); return b; }
+const blabel = ([s, e]) => new Date(S.period <= 30 ? s + DAY / 2 : s).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+
+function insights(cur) {
+  const out = [], iss = issuesF(), open = iss.filter((i) => i.cat !== "done");
+  const un = open.filter((i) => !i.a).length;
+  if (open.length && un / open.length > 0.25) out.push(["warn", "⚑", `${Math.round(un / open.length * 100)}% of open tickets have no owner`, `${un} of ${open.length} open tickets are unassigned. Unowned work tends to stall. Assign them in sprint planning.`]);
+  if (cur.stuck) out.push(["bad", "⏸", `${cur.stuck} ticket${cur.stuck > 1 ? "s" : ""} stuck in progress for over a week`, "No status change for 7+ days. Check for blockers in stand-up."]);
+  if (cur.overdue) out.push(["bad", "⏰", `${cur.overdue} ticket${cur.overdue > 1 ? "s" : ""} past due date`, "Either re-plan the due date or escalate."]);
+  const wipP = P.map((p) => ({ p, w: metricsFor(p, range()).wip })).filter((x) => x.w >= 6).sort((a, b) => b.w - a.w)[0];
+  if (wipP) out.push(["warn", "≡", `${wipP.p.name} has ${wipP.w} tickets in progress at once`, "Too much work in progress slows everything. Help them finish before starting more."]);
+  const prsWait = (S.data.github?.prs || []).filter((x) => !x.closed && !x.merged && !x.draft && !x.firstReview && Date.now() - Date.parse(x.created) > 2 * DAY);
+  if (prsWait.length) out.push(["warn", "⇄", `${prsWait.length} pull request${prsWait.length > 1 ? "s" : ""} waiting over 2 days for review`, "Reviews are a common bottleneck. See the Code tab."]);
+  if (cur.clockH > 20) { const r = cur.hours / cur.clockH; if (r < 0.3) out.push(["info", "⌚", `Only ${Math.round(r * 100)}% of clocked hours are logged in Jira`, `${fmt0(cur.hours)} h logged in Jira vs ${fmt0(cur.clockH)} h on the clock. Better time logging gives truer numbers here.`]); }
+  if (!(S.data.jira?.issues || []).some((i) => i.est)) out.push(["info", "◔", "No estimates on tickets", "Story points or original estimates aren't used, so this dashboard counts tickets and hours instead of points."]);
+  const prev = metricsFor(null, range(1));
+  if (cur.done > prev.done * 1.2 && prev.done >= 5) out.push(["good", "↗", `Delivery is up ${pctDelta(cur.done, prev.done)}% on the previous ${S.period} days`, `${cur.done} tickets done vs ${prev.done}.`]);
+  return out.slice(0, 6);
+}
+
+function overviewView() {
+  const cur = metricsFor(null, range()), prev = metricsFor(null, range(1)), m = m365For(null);
+  const k = (n, l, dl) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div><div class="d">${dl || "&nbsp;"}</div></div>`;
+  const dk = (a, b, up = true) => { const x = pctDelta(a, b); return x == null || !isFinite(x) ? '<span class="flat">new</span>' : x === 0 ? '<span class="flat">no change</span>' : `<span class="${(x > 0) === up ? "up" : "down"}">${x > 0 ? "▲" : "▼"} ${Math.abs(x)}% vs prev.</span>`; };
+  const ins = insights(cur);
+  return `
+  <section class="hero"><span class="eyebrow">Last ${S.period} days${S.project ? " · " + esc(S.project) : ""}</span><h2>How the team is moving</h2>
+    <div class="kpis">
+      ${k(cur.done, "Tickets done", dk(cur.done, prev.done))}
+      ${k(fmt1(cur.lead), "Avg days to done", cur.lead != null && prev.lead != null ? dk(cur.lead, prev.lead, false) : "")}
+      ${k(cur.wip, "In progress now", `<span class="flat">${cur.todo} to do</span>`)}
+      ${k(fmt0(cur.hours), "Hours logged (Jira)", dk(cur.hours, prev.hours))}
+      ${k(cur.commits, "Commits", dk(cur.commits, prev.commits))}
+      ${k(cur.merged, "PRs merged", dk(cur.merged, prev.merged))}
+      ${k(fmt0(cur.clockH), "Hours on clock", dk(cur.clockH, prev.clockH))}
+      ${k(m ? fmt0(m.meetings) : "—", "Meetings attended", m ? `<span class="flat">${fmt0(m.chats)} chats</span>` : "")}
+    </div></section>
+  ${ins.length ? `<div class="insights">${ins.map(([c, ic, t, s]) => `<div class="card ins ${c}"><span class="ic">${ic}</span><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join("")}</div>` : ""}
+  <div class="g2">
+    <div class="card panel"><h3>Tickets done and commits</h3><div class="chartbox"><canvas id="chThru"></canvas></div></div>
+    <div class="card panel"><h3>Open work by status</h3><div class="chartbox"><canvas id="chWip"></canvas></div></div>
+  </div>
+  <div class="g2e">
+    <div class="card panel"><h3>Top contributors · tickets done</h3>${leaderboard("done")}</div>
+    <div class="card panel"><h3>Hours on clock vs hours logged</h3><div class="chartbox"><canvas id="chHours"></canvas></div></div>
+  </div>
+  ${sprintCards()}
+  <div class="note"><span>ℹ</span><span>These numbers show activity and flow (tickets moving, code shipped, time on the clock), not the value or quality of the work. A senior developer fixing one hard bug can look "quieter" than someone closing many small tasks. Use them to spot blockers and imbalance, and discuss them with people, not instead of talking to them.</span></div>`;
+}
+function leaderboard(key) {
+  const rows = P.map((p) => ({ p, m: metricsFor(p, range()) })).filter((x) => x.m[key] > 0).sort((a, b) => b.m[key] - a.m[key]).slice(0, 8);
+  const max = Math.max(1, ...rows.map((r) => r.m[key]));
+  return rows.length ? `<table><tbody>${rows.map((r) => `<tr><td><div class="who" data-person="${r.p.i}">${av(r.p)}<b>${esc(r.p.name)}</b></div></td><td class="num" style="width:55%"><span class="mini" style="width:70%"><i style="width:${r.m[key] / max * 100}%"></i></span>${r.m[key]}</td></tr>`).join("")}</tbody></table>` : '<div class="muted small">No tickets done in this period.</div>';
+}
+function sprintCards() {
+  const sp = {}; for (const i of issuesF()) if (i.sprint?.state === "active") { const s = sp[i.sprint.id] ||= { ...i.sprint, project: i.project, n: 0, done: 0, wip: 0 }; s.n++; if (i.cat === "done") s.done++; else if (i.cat === "indeterminate") s.wip++; }
+  const list = Object.values(sp); if (!list.length) return "";
+  return `<h2 class="sec">Active sprints</h2>${list.map((s) => { const left = s.end ? Math.ceil((Date.parse(s.end) - Date.now()) / DAY) : null; const tp = s.end && s.start ? Math.min(100, Math.max(0, (Date.now() - Date.parse(s.start)) / (Date.parse(s.end) - Date.parse(s.start)) * 100)) : null;
+    return `<div class="card sprint"><div class="top"><b>${esc(s.name)} <span class="muted small">${esc(s.project)}</span></b><span class="pill ${left != null && left < 0 ? "r" : "p"}">${left == null ? "" : left < 0 ? `ended ${-left} day${left === -1 ? "" : "s"} ago, still open` : left + " days left"}</span></div>
+    <div class="bigbar"><i style="width:${s.done / s.n * 100}%;background:var(--g2)"></i><i style="width:${s.wip / s.n * 100}%;background:var(--a2)"></i></div>
+    <div class="legend"><span><i style="background:var(--g2)"></i>${s.done} done</span><span><i style="background:var(--a2)"></i>${s.wip} in progress</span><span><i style="background:var(--line)"></i>${s.n - s.done - s.wip} to do</span>${tp != null ? `<span>${Math.round(tp)}% of sprint time used · ${Math.round(s.done / s.n * 100)}% of work done</span>` : ""}</div></div>`; }).join("")}`;
+}
+function drawOverviewCharts() {
+  if (!window.Chart) return;
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily; Chart.defaults.color = "#726c80";
+  Chart.defaults.plugins.legend.labels.usePointStyle = true; Chart.defaults.plugins.legend.labels.boxWidth = 8;
+  const bs = buckets(), iss = issuesF(), projs = [...new Set(iss.map((i) => i.project))];
+  const pal = ["#8000ff", "#34c77b", "#ffb020", "#5b8cff", "#ff5a4e", "#0ea5b7", "#b46bff"];
+  const ds = projs.map((pk, j) => ({ type: "bar", label: pk, stack: "t", backgroundColor: pal[j % pal.length], borderRadius: 4, data: bs.map(([s, e]) => iss.filter((i) => i.project === pk && (() => { const t = doneAt(i); return t && t >= s && t < e; })()).length) }));
+  ds.push({ type: "line", label: "Commits", yAxisID: "y2", borderColor: "#15121c", backgroundColor: "#15121c", tension: .35, pointRadius: 2, borderWidth: 2, data: bs.map(([s, e]) => (S.data.github?.commits || []).filter((c) => { const t = Date.parse(c.date); return t >= s && t < e; }).length) });
+  S.charts.push(new Chart($("chThru"), { data: { labels: bs.map(blabel), datasets: ds }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { stacked: true, grid: { display: false }, ticks: { maxTicksLimit: 10 } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "tickets" }, grid: { color: "#f2f0f6" } }, y2: { position: "right", beginAtZero: true, grid: { display: false }, ticks: { precision: 0 }, title: { display: true, text: "commits" } } } } }));
+  const open = iss.filter((i) => i.cat !== "done"); const st = {}; for (const i of open) st[i.status] = (st[i.status] || 0) + 1;
+  const ord = Object.entries(st).sort((a, b) => b[1] - a[1]);
+  S.charts.push(new Chart($("chWip"), { type: "bar", data: { labels: ord.map((x) => x[0]), datasets: [{ label: "Open tickets", data: ord.map((x) => x[1]), backgroundColor: ord.map(([s]) => (open.find((i) => i.status === s) || {}).cat === "new" ? "#cfc9d9" : "#ffb020"), borderRadius: 5 }] }, options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#f2f0f6" } }, y: { grid: { display: false } } } } }));
+  const rows = P.map((p) => ({ p, m: metricsFor(p, range()) })).filter((x) => x.m.clockH || x.m.hours).sort((a, b) => b.m.clockH - a.m.clockH).slice(0, 10);
+  S.charts.push(new Chart($("chHours"), { type: "bar", data: { labels: rows.map((r) => r.p.name.split(" ")[0]), datasets: [{ label: "On clock", data: rows.map((r) => Math.round(r.m.clockH)), backgroundColor: "#5b8cff", borderRadius: 4 }, { label: "Logged in Jira", data: rows.map((r) => Math.round(r.m.hours)), backgroundColor: "#8000ff", borderRadius: 4 }] }, options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: "#f2f0f6" }, title: { display: true, text: "hours" } } } } }));
+}
+
+function peopleView() {
+  const rows = P.map((p) => ({ p, m: metricsFor(p, range()), pm: metricsFor(p, range(1)), o: m365For(p) }))
+    .filter((r) => r.m.done || r.m.wip || r.m.todo || r.m.commits || r.m.clockH || r.m.hours || r.o);
+  const key = S.sort, val = (r) => key === "name" ? r.p.name : key in r.m ? (r.m[key] ?? -1) : (r.o?.[key] ?? -1);
+  rows.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * S.sortDir; });
+  const max = (k) => Math.max(1, ...rows.map((r) => r.m[k] || 0));
+  const c = (n, k, r, goodUp = true) => n ? `${typeof n === "number" ? fmt0(n) : n}${r ? delta(r.m[k], r.pm[k], goodUp) : ""}` : `<span class="zero">0</span>`;
+  const th = (k, l) => `<th data-s="${k}">${l}${S.sort === k ? (S.sortDir < 0 ? " ▾" : " ▴") : ""}</th>`;
+  return `<div class="tablewrap"><table>
+    <thead><tr><th></th><th class="grp" colspan="5">Jira</th><th class="grp" colspan="3">Code</th><th class="grp" colspan="2">Shifts</th><th class="grp" colspan="3">Microsoft 365</th></tr>
+    <tr>${th("name", "Person")}${th("done", "Done")}${th("wip", "In progress")}${th("overdue", "Overdue")}${th("lead", "Days to done")}${th("hours", "Hours logged")}${th("commits", "Commits")}${th("merged", "PRs merged")}${th("reviews", "Reviews")}${th("clockH", "Hours on clock")}${th("perDay", "Per day")}${th("meetings", "Meetings")}${th("chats", "Chats")}${th("mailSent", "Emails sent")}</tr></thead>
+    <tbody>${rows.map((r) => `<tr>
+      <td><div class="who" data-person="${r.p.i}">${av(r.p)}<div><b>${esc(r.p.name)}</b>${r.p.ms ? "" : ' <span class="pill n">not in M365</span>'}<div class="small muted">${esc(r.p.title || r.p.email || [...r.p.gh][0] || "")}</div></div></div></td>
+      <td class="num"><span class="mini"><i style="width:${r.m.done / max("done") * 100}%"></i></span>${c(r.m.done, "done", r)}</td>
+      <td class="num">${r.m.wip >= 6 ? `<span class="pill a">${r.m.wip}</span>` : c(r.m.wip)}</td>
+      <td class="num">${r.m.overdue ? `<span class="pill r">${r.m.overdue}</span>` : c(0)}</td>
+      <td class="num">${fmt1(r.m.lead)}</td>
+      <td class="num">${c(r.m.hours, "hours", r)}</td>
+      <td class="num"><span class="mini"><i style="width:${r.m.commits / max("commits") * 100}%;background:#15121c"></i></span>${c(r.m.commits, "commits", r)}</td>
+      <td class="num">${c(r.m.merged)}</td><td class="num">${c(r.m.reviews)}</td>
+      <td class="num">${c(r.m.clockH, "clockH", r)}</td><td class="num">${fmt1(r.m.perDay)}</td>
+      <td class="num">${r.o ? c(r.o.meetings) : "—"}</td><td class="num">${r.o ? c(r.o.chats) : "—"}</td><td class="num">${r.o ? c(r.o.mailSent) : "—"}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small muted" style="margin:10px 4px">Arrows compare with the previous ${S.period} days. Microsoft 365 figures lag about 2 days (Microsoft's reporting delay). Click a person for their detail. Wrong match between Jira, GitHub and Microsoft accounts? Fix it in <a href="#settings">Settings</a>.</p>`;
+}
+
+function projectsView() {
+  const iss = (S.data.jira?.issues || []).filter((i) => S.subtasks || !i.sub), [s, e] = range();
+  const by = {}; for (const i of iss) (by[i.project] ||= { key: i.project, name: i.projectName, all: [] }).all.push(i);
+  const rows = Object.values(by).map((p) => { const open = p.all.filter((i) => i.cat !== "done"); const done = p.all.filter((i) => { const t = doneAt(i); return t && t >= s && t < e; });
+    const created = p.all.filter((i) => { const t = Date.parse(i.created); return t >= s && t < e; });
+    return { ...p, open: open.length, wip: open.filter((i) => i.cat === "indeterminate").length, un: open.filter((i) => !i.a).length, done: done.length, created: created.length,
+      bugsOpen: open.filter((i) => i.type === "Bug").length, bugsNew: created.filter((i) => i.type === "Bug").length, bugsDone: done.filter((i) => i.type === "Bug").length,
+      overdue: open.filter((i) => i.due && Date.parse(i.due) < Date.now()).length, people: new Set(done.map((i) => i.a).filter(Boolean)).size }; }).filter((p) => p.open || p.done).sort((a, b) => b.done - a.done);
+  return `<div class="tablewrap"><table><thead><tr><th>Project</th><th>Done</th><th>Created</th><th>Open</th><th>In progress</th><th>Unassigned</th><th>Overdue</th><th>Bugs: new / fixed / open</th><th>People delivering</th></tr></thead>
+    <tbody>${rows.map((p) => `<tr><td><b>${esc(p.key)}</b> <span class="muted">${esc(p.name || "")}</span></td><td class="num">${p.done}</td><td class="num">${p.created}${p.created > p.done * 1.5 && p.created > 10 ? ' <span class="pill a">growing</span>' : ""}</td>
+      <td class="num">${p.open}</td><td class="num">${p.wip}</td><td class="num">${p.un ? `<span class="pill ${p.un / Math.max(1, p.open) > .4 ? "r" : "a"}">${p.un}</span>` : 0}</td><td class="num">${p.overdue ? `<span class="pill r">${p.overdue}</span>` : 0}</td>
+      <td class="num">${p.bugsNew} / ${p.bugsDone} / <b>${p.bugsOpen}</b></td><td class="num">${p.people}</td></tr>`).join("")}</tbody></table></div>
+    ${sprintCards()}
+    <h2 class="sec">Oldest work still in progress</h2>${oldestWip()}`;
+}
+function oldestWip() {
+  const j = S.data.jira?.site || "";
+  const rows = issuesF().filter((i) => i.cat === "indeterminate" && i.catChanged).sort((a, b) => Date.parse(a.catChanged) - Date.parse(b.catChanged)).slice(0, 15);
+  return rows.length ? `<div class="tablewrap"><table><thead><tr><th>Ticket</th><th>Summary</th><th>Owner</th><th>Status</th><th>In this state for</th></tr></thead><tbody>${rows.map((i) => { const p = i.a && personOf.jira(i.a); const dd = Math.floor((Date.now() - Date.parse(i.catChanged)) / DAY);
+    return `<tr><td><a href="${esc(j)}/browse/${esc(i.key)}" target="_blank" rel="noopener">${esc(i.key)}</a></td><td class="wrap">${esc(i.summary)}</td><td>${p ? `<div class="who" data-person="${p.i}">${av(p)}${esc(p.name)}</div>` : i.an ? esc(i.an) : '<span class="pill n">Unassigned</span>'}</td><td>${esc(i.status)}</td><td class="num"><span class="pill ${dd > 14 ? "r" : dd > 7 ? "a" : "n"}">${dd} days</span></td></tr>`; }).join("")}</tbody></table></div>` : '<div class="muted small">Nothing in progress.</div>';
+}
+
+function codeView() {
+  const g = S.data.github; if (!g) return '<div class="info">GitHub data isn\'t connected yet.</div>';
+  const [s, e] = range(), inR = (t) => t >= s && t < e;
+  const repos = g.repos.map((r) => { const cs = g.commits.filter((c) => c.repo === r.name && inR(Date.parse(c.date))); const ps = g.prs.filter((x) => x.repo === r.name);
+    return { ...r, commits: cs.length, authors: new Set(cs.map(ghKey)).size, opened: ps.filter((x) => inR(Date.parse(x.created))).length, merged: ps.filter((x) => x.merged && inR(Date.parse(x.merged))).length, open: ps.filter((x) => !x.closed).length }; }).sort((a, b) => b.commits - a.commits);
+  const waiting = g.prs.filter((x) => !x.closed && !x.merged && !x.draft).sort((a, b) => Date.parse(a.created) - Date.parse(b.created));
+  return `<div class="tablewrap"><table><thead><tr><th>Repository</th><th>Commits</th><th>Contributors</th><th>PRs opened</th><th>PRs merged</th><th>Open PRs</th><th>Last push</th></tr></thead>
+    <tbody>${repos.map((r) => `<tr><td><b>${esc(r.name)}</b> <span class="muted small">${esc(r.lang || "")}</span></td><td class="num">${r.commits}</td><td class="num">${r.authors}</td><td class="num">${r.opened}</td><td class="num">${r.merged}</td><td class="num">${r.open}</td><td class="num">${new Date(r.pushed).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</td></tr>`).join("")}</tbody></table></div>
+    <h2 class="sec">Open pull requests</h2>
+    ${waiting.length ? `<div class="tablewrap"><table><thead><tr><th>Repository</th><th>Pull request</th><th>Author</th><th>Open for</th><th>Review</th></tr></thead><tbody>${waiting.map((x) => { const p = personOf.gh((x.login || "").toLowerCase()); const age = Math.floor((Date.now() - Date.parse(x.created)) / DAY);
+      return `<tr><td>${esc(x.repo)}</td><td class="wrap"><a href="https://github.com/${esc(g.owner)}/${esc(x.repo)}/pull/${x.n}" target="_blank" rel="noopener">#${x.n} ${esc(x.title)}</a></td><td>${p ? `<div class="who" data-person="${p.i}">${av(p)}${esc(p.name)}</div>` : esc(x.login)}</td><td class="num"><span class="pill ${age > 4 ? "r" : age > 2 ? "a" : "n"}">${age} days</span></td><td>${x.firstReview ? '<span class="pill g">Reviewed</span>' : '<span class="pill a">Waiting</span>'}</td></tr>`; }).join("")}</tbody></table></div>` : '<div class="muted small">No open pull requests.</div>'}`;
+}
+
+/* ===== PERSON DRAWER ===== */
+function openPerson(i) {
+  const p = P[i]; if (!p) return;
+  const m = metricsFor(p, range()), o = m365For(p), j = S.data.jira?.site || "";
+  const bs = buckets();
+  $("drawerRoot").innerHTML = `<div class="scrim" id="scrim"></div><aside class="drawer"><div class="dh">${av(p)}<div><h3>${esc(p.name)}</h3><div class="small" style="color:#b5adc6">${esc([p.title, p.email].filter(Boolean).join(" · "))}</div></div><button id="dclose">Close</button></div>
+    <div class="db">
+      <div class="dk">
+        <div class="card"><div class="n">${m.done}</div><div class="l">Tickets done</div></div><div class="card"><div class="n">${m.wip}</div><div class="l">In progress</div></div>
+        <div class="card"><div class="n">${m.commits}</div><div class="l">Commits</div></div><div class="card"><div class="n">${fmt0(m.clockH)}</div><div class="l">Hours on clock</div></div>
+        <div class="card"><div class="n">${fmt0(m.hours)}</div><div class="l">Hours logged in Jira</div></div><div class="card"><div class="n">${m.merged}</div><div class="l">PRs merged</div></div>
+        <div class="card"><div class="n">${o ? fmt0(o.meetings) : "—"}</div><div class="l">Meetings</div></div><div class="card"><div class="n">${o ? fmt0(o.chats) : "—"}</div><div class="l">Teams chats</div></div>
+      </div>
+      <div class="card panel" style="margin-bottom:14px"><h3>Day by day</h3><div class="chartbox" style="height:220px"><canvas id="chP"></canvas></div></div>
+      <div class="card panel" style="margin-bottom:14px"><h3>Open tickets <span class="muted small">${m.openList.length}</span></h3>${m.openList.length ? `<table><tbody>${m.openList.sort((a, b) => (a.cat === "indeterminate" ? 0 : 1) - (b.cat === "indeterminate" ? 0 : 1)).slice(0, 20).map((x) => `<tr><td><a href="${esc(j)}/browse/${esc(x.key)}" target="_blank" rel="noopener">${esc(x.key)}</a></td><td class="wrap small">${esc(x.summary)}</td><td><span class="pill ${x.cat === "indeterminate" ? "a" : "n"}">${esc(x.status)}</span></td></tr>`).join("")}</tbody></table>` : '<div class="muted small">None.</div>'}</div>
+      <div class="card panel"><h3>Done in this period</h3>${m.doneList.length ? `<table><tbody>${m.doneList.sort((a, b) => doneAt(b) - doneAt(a)).slice(0, 20).map((x) => `<tr><td><a href="${esc(j)}/browse/${esc(x.key)}" target="_blank" rel="noopener">${esc(x.key)}</a></td><td class="wrap small">${esc(x.summary)}</td><td class="num small">${new Date(doneAt(x)).toLocaleDateString(undefined, { day: "numeric", month: "short" })}</td></tr>`).join("")}</tbody></table>` : '<div class="muted small">Nothing finished in this period.</div>'}</div>
+      <p class="small muted">Identities: Jira ${p.jira.size ? "✓" : "—"} · GitHub ${p.gh.size ? [...p.gh].join(", ") : "—"} · Microsoft ${p.ms ? "✓" : "—"}</p>
+    </div></aside>`;
+  const close = () => { $("drawerRoot").innerHTML = ""; if (pc) pc.destroy(); };
+  $("scrim").onclick = close; $("dclose").onclick = close;
+  let pc;
+  if (window.Chart) pc = new Chart($("chP"), { data: { labels: bs.map(blabel), datasets: [
+    { type: "bar", label: "Tickets done", backgroundColor: "#8000ff", borderRadius: 3, data: bs.map(([s, e]) => m.doneList.filter((x) => { const t = doneAt(x); return t >= s && t < e; }).length) },
+    { type: "bar", label: "Commits", backgroundColor: "#15121c", borderRadius: 3, data: bs.map(([s, e]) => m.commitList.filter((c) => { const t = Date.parse(c.date); return t >= s && t < e; }).length) },
+    { type: "line", label: "Hours on clock", yAxisID: "y2", borderColor: "#5b8cff", backgroundColor: "#5b8cff", tension: .3, pointRadius: 2, data: bs.map(([s, e]) => Math.round((S.data.shifts || []).filter((x) => p.emails.has(x.email) && (() => { const t = Date.parse(x.day + "T12:00:00+04:00"); return t >= s && t < e; })()).reduce((t, x) => t + x.workedMs, 0) / 3600e3 * 10) / 10) }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#f2f0f6" } }, y2: { position: "right", beginAtZero: true, grid: { display: false } } } } });
+}
+
+/* ===== SETTINGS: identity mapping ===== */
+function settingsView() {
+  const d = S.data;
+  const ju = {}; for (const i of d.jira?.issues || []) if (i.a) ju[i.a] = i.an; for (const w of d.jira?.worklogs || []) if (w.a) ju[w.a] = w.an;
+  const gh = [...new Set((d.github?.commits || []).map(ghKey).concat((d.github?.prs || []).map((x) => (x.login || "").toLowerCase())).filter(Boolean))].sort();
+  const ms = d.people || [], excl = new Set(S.map.exclude || []);
+  return `<div class="info">Match each person's Jira and GitHub accounts to their Microsoft account. The dashboard guesses from names; anything you set here overrides the guess. Only managers can see or change this.</div>
+    <div class="tablewrap"><table id="mapT"><thead><tr><th>Microsoft account</th><th>Jira account(s)</th><th>GitHub login(s)</th><th>Show</th></tr></thead><tbody>${ms.map((u) => { const p = P.find((x) => x.key === u.email);
+      const cur = S.map.people?.[u.email]; const jSel = new Set(cur?.jira || (p ? [...p.jira] : [])), gSel = new Set(cur?.github || (p ? [...p.gh] : []));
+      return `<tr data-e="${esc(u.email)}"><td><b>${esc(u.name)}</b><div class="small muted">${esc(u.email)}</div></td>
+      <td><select class="inp" data-k="jira" multiple size="2" style="height:auto;min-height:34px">${Object.entries(ju).sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => `<option value="${esc(id)}" ${jSel.has(id) ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></td>
+      <td><select class="inp" data-k="github" multiple size="2" style="height:auto;min-height:34px">${gh.map((g) => `<option value="${esc(g)}" ${gSel.has(g) ? "selected" : ""}>${esc(g)}</option>`).join("")}</select></td>
+      <td><input type="checkbox" data-k="show" ${excl.has(u.email) ? "" : "checked"}></td></tr>`; }).join("")}</tbody></table></div>
+    <p class="small muted" style="margin:10px 4px">Hold Ctrl/⌘ to pick more than one. Jira or GitHub accounts not matched to anyone still appear in People under their own name.</p>
+    <button class="primary" id="saveMap">Save matching</button> <span id="saveMsg" class="small"></span>`;
+}
+function bindSettings() {
+  $("saveMap").onclick = async () => {
+    const people = {}, exclude = [];
+    document.querySelectorAll("#mapT tbody tr").forEach((tr) => { const e = tr.dataset.e; const sel = (k) => [...tr.querySelector(`[data-k="${k}"]`).selectedOptions].map((o) => o.value);
+      people[e] = { jira: sel("jira"), github: sel("github") }; if (!tr.querySelector('[data-k="show"]').checked) exclude.push(e); });
+    const body = { ...S.map, people, exclude, savedAt: new Date().toISOString(), savedBy: (pca.getActiveAccount() || {}).username };
+    $("saveMap").disabled = true; $("saveMsg").textContent = "Saving…";
+    try { const token = await getToken(); await G(`/drives/${S.driveId}/root:/${CONFIG.mapFile}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      S.map = body; build(); $("saveMsg").innerHTML = '<span style="color:var(--green)">✓ Saved</span>'; } catch (e) { $("saveMsg").innerHTML = `<span style="color:var(--red)">Couldn't save: ${esc(e.message)}</span>`; }
+    $("saveMap").disabled = false;
+  };
+}
+
+/* ===== START ===== */
+let started = false;
+function showSignIn() { $("signInBtn").onclick = () => (inIframe ? pca.loginPopup({ scopes: SCOPES }).then((r) => { pca.setActiveAccount(r.account); start(); }) : pca.loginRedirect({ scopes: SCOPES })); }
+function start() {
+  if (started) return; started = true;
+  const u = (pca.getActiveAccount() || {}).username?.toLowerCase();
+  $("tabs").hidden = false; $("refreshBtn").hidden = false; $("signOutBtn").hidden = false;
+  if (u && !CONFIG.managers.includes(u)) { fail("Team Insights is only available to Avaibe managers."); return; }
+  $("app").innerHTML = '<div class="center"><p class="muted">Loading team data…</p></div>';
+  load();
+}
+window.addEventListener("hashchange", () => { $("drawerRoot").innerHTML = ""; if (S.data) render(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("drawerRoot").innerHTML = ""; });
+$("refreshBtn").onclick = load;
+$("signOutBtn").onclick = () => (inIframe ? pca.logoutPopup() : pca.logoutRedirect());
+(async () => {
+  try { await pca.initialize(); const r = await pca.handleRedirectPromise(); if (r?.account) pca.setActiveAccount(r.account); if (pca.getAllAccounts().length) start(); else showSignIn(); }
+  catch (e) { showSignIn(); }
+})();
+</script>
+</body>
+</html>
