@@ -103,14 +103,87 @@ td.wrap{white-space:normal;max-width:380px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:1180px){.kpis{grid-template-columns:repeat(4,1fr)}.g2,.g2e{grid-template-columns:1fr}}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}header{padding:0 12px}.brand small{display:none}main{padding:16px 12px}.dk{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- my priorities ---------- */
+  .pri-hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:24px 26px;border-radius:22px;color:#fff;background:radial-gradient(900px 300px at 0% 0%,rgba(128,0,255,.45),transparent 60%),linear-gradient(135deg,#1a1024,#24123d);margin-bottom:16px;animation:rise .4s ease both}
+  .pri-hero .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cdb6ff}
+  .pri-hero h2{margin:6px 0 4px;font-size:26px;letter-spacing:-.02em}
+  .pri-hero p{margin:0;color:#d7cfe6} .pri-hero p b{color:#fff}
+  .pri-stats{display:grid;grid-template-columns:repeat(4,minmax(86px,1fr));gap:10px}
+  .pri-stats div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+  .pri-stats b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+  .pri-stats span{font-size:12px;color:#c9c0da}
+  .pri-stats div:nth-child(1) b{color:#ff8a80} .pri-stats div:nth-child(2) b{color:#ffc659} .pri-stats div:nth-child(3) b{color:#c9b5ff} .pri-stats .ok b{color:#6fe3a5}
+  .pri-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 6px}
+  .pri-h{display:flex;align-items:center;gap:10px}
+  .pri-h::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pc)}
+  .pri-h.p1{--pc:#e5484d} .pri-h.p2{--pc:#f5a524} .pri-h.p3{--pc:#a26bff}
+  .pri-list{display:flex;flex-direction:column;gap:10px}
+  .pri{display:grid;grid-template-columns:44px 1fr 190px;gap:14px;align-items:start;background:var(--card,#fff);border:1px solid var(--line,#ebe7f2);border-left:4px solid var(--pc);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgba(20,10,40,.04);animation:rise .35s ease both;animation-delay:calc(var(--i)*30ms);transition:transform .18s,box-shadow .18s}
+  .pri:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,10,40,.08)}
+  .pri.p1{--pc:#e5484d} .pri.p2{--pc:#f5a524} .pri.p3{--pc:#a26bff}
+  .pri.isdone{opacity:.6} .pri.isdone h3{text-decoration:line-through}
+  .pri-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--pc) 14%,#fff);color:var(--pc)}
+  .pri-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .ptag,.ctag,.wtag{font-size:11.5px;font-weight:650;border-radius:999px;padding:2px 9px;display:inline-flex;align-items:center;gap:5px}
+  .ptag{color:#fff;background:var(--pc)} .ptag.p1{--pc:#e5484d} .ptag.p2{--pc:#d98a00} .ptag.p3{--pc:#8b55f0}
+  .ctag{background:#f2eff7;color:#5b5469} .wtag{background:#f7f5fa;color:#3a3446;padding-left:3px}
+  .wtag .av{width:18px;height:18px;font-size:8.5px}
+  .pri h3{margin:0 0 4px;font-size:15.5px;letter-spacing:-.01em}
+  .pri p{margin:0;color:#5b5469;font-size:13.2px;line-height:1.45}
+  .pri ol{margin:8px 0 0;padding-left:18px;color:#3a3446;font-size:13px;line-height:1.55}
+  .pri-r{display:flex;flex-direction:column;gap:7px;align-items:stretch}
+  .btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:all .15s}
+  .btn.go{background:#15121c;color:#fff} .btn.go:hover{background:#2c2338}
+  .btn.ok{background:#e9f8f0;color:#137a46;border-color:#bfe9d2} .btn.ok:hover{background:#d8f2e5}
+  .btn.ghost{background:#fff;color:#5b5469;border-color:#e3deeb;padding:6px 8px;font-size:12px} .btn.ghost:hover{border-color:#cfc6dc}
+  .snz{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .empty-pri{padding:40px;text-align:center;background:#fff;border:1px dashed #dcd6e6;border-radius:16px;color:#5b5469;font-weight:600;margin-top:14px}
+  @media (max-width:800px){.pri-hero{grid-template-columns:1fr}.pri-stats{grid-template-columns:repeat(2,1fr)}.pri{grid-template-columns:36px 1fr}.pri-r{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.snz{display:flex;gap:6px}}
+
+  /* ---------- improve ---------- */
+  .imp-hero{display:grid;grid-template-columns:auto 1fr minmax(260px,360px);gap:24px;align-items:center;padding:22px 26px;border-radius:22px;color:#fff;background:radial-gradient(800px 300px at 0% 0%,rgba(52,199,123,.28),transparent 60%),linear-gradient(135deg,#10161a,#14261f);margin-bottom:16px;animation:rise .4s ease both}
+  .imp-hero .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fe8b9}
+  .imp-hero h2{margin:6px 0 4px;font-size:24px;letter-spacing:-.02em} .imp-hero p{margin:0;color:#cfe3d8}
+  .hs{position:relative;width:120px;height:120px} .hs svg{width:120px;height:120px;transform:rotate(-90deg)}
+  .hs circle{fill:none;stroke-width:10} .hs .trk{stroke:rgba(255,255,255,.1)} .hs .val{stroke:#34c77b;stroke-linecap:round;transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
+  .hs div{position:absolute;inset:0;display:grid;place-content:center;text-align:center} .hs b{font-size:32px;font-weight:800;line-height:1} .hs span{font-size:11px;color:#b6d3c4}
+  .learn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;max-height:170px;overflow:auto}
+  .learn h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8fe8b9}
+  .learn p{margin:0 0 7px;font-size:12.5px;color:#dbe9e1;line-height:1.4} .learn p span{display:block;font-size:10.5px;color:#8fb3a1} .learn .muted2{color:#a9c6b7}
+  .imp-list{display:flex;flex-direction:column;gap:10px}
+  .imp{background:#fff;border:1px solid var(--line,#ebe7f2);border-left:4px solid var(--sc);border-radius:16px;box-shadow:0 1px 2px rgba(20,10,40,.04);animation:rise .35s ease both;animation-delay:calc(var(--i)*35ms);overflow:hidden}
+  .imp.s-good{--sc:#34c77b} .imp.s-warn{--sc:#f5a524} .imp.s-bad{--sc:#e5484d} .imp.s-nodata{--sc:#cfc9d9}
+  .imp-h{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(130px,1fr) 130px 110px 130px 18px;gap:14px;align-items:center;padding:14px 18px}
+  .imp-h:hover{background:#fbfaff}
+  .imp-n b{display:block;font-size:15px} .imp-n small,.imp-v small{color:#7a7388;font-size:12px}
+  .imp-v b{display:block;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+  .spk{width:120px;height:32px} .spk path{fill:none;stroke:var(--sc);stroke-width:2;stroke-linejoin:round} .spk circle{fill:var(--sc)} .spk .tg{stroke:#c9c2d6;stroke-dasharray:3 3;stroke-width:1}
+  .stp{justify-self:end;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .stp.good{color:#137a46;background:#e6f6ee} .stp.warn{color:#9a5b00;background:#fff3dc} .stp.bad{color:#c22d25;background:#ffe9e7} .stp.nodata{color:#6f6880;background:#f2eff7}
+  .chev{font-size:22px;color:#a49db2;transition:transform .2s} .imp.open .chev{transform:rotate(90deg)}
+  .imp-b{border-top:1px dashed #ebe7f2;padding:16px 18px 18px;animation:rise .25s ease both}
+  .imp-why{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;font-size:13px;color:#4c4558;margin-bottom:12px} .imp-why p{margin:0;flex:1 1 300px}
+  .tgt{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600} .tgt input{width:70px;height:30px;border:1px solid #e3deeb;border-radius:8px;padding:0 8px;font:inherit}
+  .imp-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:18px} .imp-cols h4{margin:4px 0 10px;font-size:13.5px}
+  .act{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 12px;border:1px solid #efebf5;border-radius:12px;margin-bottom:8px;background:#fdfcff}
+  .act.trying{border-color:#bfe9d2;background:#f4fbf7} .act b{font-size:13.5px} .act p{margin:4px 0 0;font-size:12.8px;color:#5b5469;line-height:1.45}
+  .act .lb{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:6px;background:#f2eff7;color:#6f6880} .act .lb.good{background:#e6f6ee;color:#137a46}
+  .act .trying{color:#137a46;font-weight:600} .res.worked{color:#137a46;font-weight:700} .res.worse{color:#c22d25;font-weight:700} .res.nochange{color:#9a5b00;font-weight:700}
+  .act-b{display:flex;flex-direction:column;gap:6px;min-width:112px}
+  .imp-cols textarea{width:100%;box-sizing:border-box;border:1px solid #e3deeb;border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;resize:vertical}
+  .nrow{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;font-size:13px} .nrow label{display:flex;gap:6px;align-items:center}
+  .addr{font-size:12.5px;background:#f4fbf7;border:1px solid #cdeedb;border-radius:10px;padding:8px 10px;margin-bottom:10px;color:#1d5c3d}
+  .notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px} .notes li{font-size:13px;color:#2c2637;background:#faf9fc;border-radius:10px;padding:8px 10px} .notes li span{display:block;font-size:11px;color:#8a8398;margin-bottom:2px}
+  @media (max-width:900px){.imp-hero{grid-template-columns:1fr}.imp-h{grid-template-columns:1fr auto;}.imp-h .spk,.imp-h .imp-d{display:none}.imp-cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <svg style="display:none"><symbol id="logo" viewBox="0 0 1092 1092"><g fill="#8000ff"><rect x="142" y="17" width="905" height="128"/><rect x="17" y="142" width="129" height="933"/><polygon points="715,198 1057,198 1057,327 785,327 258,1072 155,997"/><rect x="929" y="198" width="128" height="742"/><rect x="713" y="632" width="134" height="133"/><rect x="590" y="942" width="343" height="133"/></g></symbol></svg>
 <header>
   <div class="brandrow">
-    <a class="brand" href="#overview"><svg><use href="#logo"/></svg>avaibe<small>Team Insights</small></a>
-    <nav class="tabs" id="tabs" hidden><a href="#overview" data-v="overview">Overview</a><a href="#people" data-v="people">People</a><a href="#projects" data-v="projects">Projects</a><a href="#code" data-v="code">Code</a><a href="#settings" data-v="settings">Settings</a></nav>
+    <a class="brand" href="#priorities"><svg><use href="#logo"/></svg>avaibe<small>Team Insights</small></a>
+    <nav class="tabs" id="tabs" hidden><a href="#priorities" data-v="priorities">My priorities</a><a href="#improve" data-v="improve">Improve</a><a href="#overview" data-v="overview">Overview</a><a href="#people" data-v="people">People</a><a href="#projects" data-v="projects">Projects</a><a href="#code" data-v="code">Code</a><a href="#settings" data-v="settings">Settings</a></nav>
   </div>
   <div class="right"><span class="upd" id="upd"></span><button id="refreshBtn" hidden>↻ Refresh</button><button id="signOutBtn" hidden>Sign out</button></div>
 </header>
@@ -165,7 +238,9 @@ async function load() {
     const [data, map] = await Promise.all([file(CONFIG.dataFile), file(CONFIG.mapFile)]);
     if (map) S.map = { people: {}, exclude: [], extraNames: {}, ...map };
     if (!data) return fail("No data yet. The collector hasn't run, or hasn't written its first report.", "info");
-    S.data = data; build(); render();
+    S.data = data; build();
+    await Promise.all([loadPriState(token), loadImpState(token)]);
+    render(); liveAttendance();
   } catch (e) {
     if (e.status === 403 || e.status === 404) return fail("You don't have access to Team Insights. It's limited to Avaibe managers.");
     fail("Couldn't load data: " + e.message);
@@ -259,20 +334,20 @@ const av = (p) => `<span class="av" style="--h:${hueOf(p.name)}">${esc(ini(p.nam
 function delta(a, b, goodUp = true) { const d = pctDelta(a, b); if (d == null || d === 0 || !isFinite(d)) return ""; const up = d > 0; return `<span class="dlt ${up === goodUp ? "up" : "down"}">${up ? "▲" : "▼"}${Math.abs(d)}%</span>`; }
 
 function render() {
-  const v = ["overview", "people", "projects", "code", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "overview"; S.view = v;
+  const v = ["priorities", "improve", "overview", "people", "projects", "code", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "priorities"; S.view = v;
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.v === v));
   S.charts.forEach((c) => c.destroy()); S.charts = [];
   const d = S.data, ago = Math.round((Date.now() - Date.parse(d.generatedAt)) / 60000);
   $("upd").className = "upd" + (ago > 180 ? " stale" : ""); $("upd").innerHTML = `<i></i>Data ${ago < 1 ? "just now" : ago < 60 ? ago + " min ago" : Math.round(ago / 60) + " h ago"}`;
   const projects = [...new Set((d.jira?.issues || []).map((i) => i.project))].filter(Boolean).sort();
   const srcState = (k, label) => { const e = d.errors?.[k], st = d.stale?.[k]; const cls = e && !d[k] ? "bad" : st ? "stale" : d[k] ? "" : "off"; return `<span class="src ${cls}" title="${esc(e || (st ? "Showing data from " + new Date(st).toLocaleString() : ""))}"><i></i>${label}</span>`; };
-  const bar = v === "settings" ? "" : `<div class="bar">
+  const bar = v === "settings" || v === "priorities" || v === "improve" ? "" : `<div class="bar">
     <div class="seg" id="per">${[7, 30, 90].map((n) => `<button data-p="${n}" class="${S.period === n ? "on" : ""}">${n === 7 ? "7 days" : n === 30 ? "30 days" : "90 days"}</button>`).join("")}</div>
     <select class="sel" id="proj"><option value="">All Jira projects</option>${projects.map((k) => `<option ${S.project === k ? "selected" : ""} value="${esc(k)}">${esc(k)} · ${esc((d.jira.issues.find((i) => i.project === k) || {}).projectName || "")}</option>`).join("")}</select>
     <label class="small muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sub" ${S.subtasks ? "checked" : ""}> Count subtasks</label>
     <div class="sources">${srcState("jira", "Jira")}${srcState("github", "GitHub")}${srcState("shifts", "Shifts")}${srcState("m365", "Microsoft 365")}</div></div>
     ${Object.entries(d.errors || {}).filter(([k]) => !d[k] || !d.stale?.[k]).map(([k, e]) => `<div class="warnbox"><b>${esc(k)}:</b> ${esc(e)}</div>`).join("")}`;
-  const body = v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
+  const body = v === "priorities" ? prioritiesView() : v === "improve" ? improveView() : v === "people" ? peopleView() : v === "projects" ? projectsView() : v === "code" ? codeView() : v === "settings" ? settingsView() : overviewView();
   $("app").innerHTML = bar + `<div class="enter">${body}</div>`;
   document.querySelectorAll("#per button").forEach((b) => b.onclick = () => { S.period = +b.dataset.p; try { localStorage.setItem("ti.period", S.period); } catch {} render(); });
   const pj = $("proj"); if (pj) pj.onchange = () => { S.project = pj.value; render(); };
@@ -281,6 +356,8 @@ function render() {
   document.querySelectorAll("th[data-s]").forEach((th) => th.onclick = () => { if (S.sort === th.dataset.s) S.sortDir *= -1; else { S.sort = th.dataset.s; S.sortDir = th.dataset.s === "name" ? 1 : -1; } render(); });
   if (v === "overview") drawOverviewCharts();
   if (v === "settings") bindSettings();
+  if (v === "priorities") bindPriorities();
+  if (v === "improve") bindImprove();
 }
 
 function buckets() { const n = S.period <= 7 ? 7 : S.period <= 30 ? 30 : 13, size = S.period <= 30 ? DAY : 7 * DAY, end = Date.now(); const b = []; for (let i = n - 1; i >= 0; i--) b.push([end - (i + 1) * size, end - i * size]); return b; }
@@ -476,6 +553,471 @@ function bindSettings() {
       S.map = body; build(); $("saveMsg").innerHTML = '<span style="color:var(--green)">✓ Saved</span>'; } catch (e) { $("saveMsg").innerHTML = `<span style="color:var(--red)">Couldn't save: ${esc(e.message)}</span>`; }
     $("saveMap").disabled = false;
   };
+}
+
+/* ===== MY PRIORITIES ===== */
+const PRI_FILE = "priorities-state.json";
+const SHIFTS_TEAM = "55a0dee6-69f7-447d-8a27-ae00decfad30";
+/* Dates to watch: edit here. */
+const WATCH = [
+  { id: "gh-token", date: "2027-01-28", title: "Renew the GitHub token for Team Insights", why: "The read-only token on Kennedy-Group expires. After that, commits and pull requests stop updating here.", steps: ["As Kutubi3422: GitHub → Settings → Developer settings → Fine-grained tokens → Regenerate (set 1 year)", "Paste it into the GH_READ_TOKEN secret in abhilashu655/avaibe-team-data"], link: "https://github.com/settings/personal-access-tokens", linkText: "Open GitHub tokens" },
+  { id: "academy-deadline", date: "2027-01-07", title: "Check security course completion before the deadline", why: "Staff were asked to finish the Avaibe Academy security course by 7 January.", steps: ["Open the Academy admin view", "Nudge anyone who hasn't finished"], link: "https://academy.avaibe.com/", linkText: "Open Academy" },
+  { id: "m365-plan", date: "2027-03-14", lead: 30, title: "Decide on Business Premium or Defender Plan 1", why: "The current Defender for Office 365 setup needs a decision before renewal.", steps: ["Compare cost vs the security gaps on security.avaibe.com", "Decide and tell the director"], link: "https://security.avaibe.com/", linkText: "Open security portal" }
+];
+const PR = { state: { items: {} }, live: null, liveErr: null, liveAt: 0, filter: "open" };
+const P_LABEL = { 1: "Today", 2: "This week", 3: "When you can" };
+const P_SUB = { 1: "Blocking someone or costing money", 2: "Slows the team if left", 3: "Housekeeping" };
+const todayKey = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dubai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const daysUntil = (k) => Math.ceil((Date.parse(k + "T00:00:00+04:00") - Date.now()) / DAY);
+const jql = (q) => `${S.data.jira?.site || ""}/issues/?jql=${encodeURIComponent(q)}`;
+const meName = () => (pca.getActiveAccount() || {}).username || "";
+
+async function loadPriState(token) {
+  try { const s = await G(`/drives/${S.driveId}/root:/${PRI_FILE}:/content`, token); if (s && s.items) PR.state = s; } catch (e) { if (e.status !== 404) console.warn("priorities state", e); }
+}
+async function savePriState() {
+  const token = await getToken();
+  PR.state.savedAt = new Date().toISOString(); PR.state.savedBy = meName();
+  await G(`/drives/${S.driveId}/root:/${PRI_FILE}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(PR.state) });
+}
+async function liveAttendance(force = false) {
+  if (!force && PR.liveAt && Date.now() - PR.liveAt < 5 * 60e3) return;
+  try {
+    const account = pca.getActiveAccount();
+    const tk = (await pca.acquireTokenSilent({ scopes: ["Schedule.Read.All"], account })).accessToken;
+    const b = `/teams/${SHIFTS_TEAM}/schedule`, from = new Date(Date.now() - 15 * DAY).toISOString(), to = new Date(Date.now() + DAY).toISOString();
+    const all = async (p) => { let u = p, out = []; for (let n = 0; u && n < 50; n++) { const r = await G(u, tk); out = out.concat(r.value || []); u = r["@odata.nextLink"]?.replace(GRAPH, ""); } return out; };
+    const [req, shifts, cards, off, reasons] = await Promise.all([
+      all(`${b}/timeOffRequests`).catch(() => []),
+      all(`${b}/shifts?$filter=sharedShift/startDateTime ge ${from} and sharedShift/endDateTime le ${to}`).catch(() => []),
+      all(`${b}/timeCards?$filter=clockInEvent/dateTime ge ${from}&$top=200`).catch(() => []),
+      all(`${b}/timesOff`).catch(() => []),
+      all(`${b}/timeOffReasons`).catch(() => [])
+    ]);
+    PR.live = { req, shifts, cards, off, reasons }; PR.liveErr = null; PR.liveAt = Date.now();
+  } catch (e) { PR.liveErr = e.message; PR.liveAt = Date.now(); }
+  if (S.view === "priorities") render();
+}
+
+/* Build the list. Each item: id, p (1-3), cat, ic, title, why, who[], steps[], link, linkText, recurring */
+function priorityItems() {
+  const d = S.data, items = [], now = Date.now(), site = d.jira?.site || "";
+  const add = (x) => items.push(x);
+  const skip = new Set([...CONFIG.managers, ...(S.map.exclude || [])]);
+  const nameById = Object.fromEntries((d.people || []).filter((u) => !skip.has(u.email)).map((u) => [u.id, u.name]));
+  const personByEmail = (e) => P.find((p) => p.emails.has(e));
+  const iss = (d.jira?.issues || []).filter((i) => S.subtasks || !i.sub), open = iss.filter((i) => i.cat !== "done");
+
+  /* --- data health --- */
+  const ago = (now - Date.parse(d.generatedAt)) / 3600e3;
+  if (ago > 3) add({ id: "collector-stale", p: 1, cat: "System", ic: "⚠", title: "Team Insights data is out of date", why: `Last update was ${Math.round(ago)} hours ago. Every number on this page is stale until the collector runs again.`, steps: ["Open the collector runs on GitHub", "Open the latest failed run and read the error"], link: "https://github.com/abhilashu655/avaibe-team-data/actions", linkText: "Open collector runs", recurring: true });
+  for (const [k, e] of Object.entries(d.errors || {})) add({ id: "src-" + k, p: 1, cat: "System", ic: "⚠", title: `${k} data isn't coming through`, why: String(e).slice(0, 180), steps: ["Check the secret or permission for this source"], link: "https://github.com/abhilashu655/avaibe-team-data/actions", linkText: "Open collector runs", recurring: true });
+
+  /* --- attendance & leave (live from Shifts) --- */
+  const L = PR.live;
+  if (L) {
+    const rName = (id) => L.reasons.find((r) => r.id === id)?.displayName || "Leave";
+    for (const r of L.req.filter((x) => x.state === "pending")) {
+      const nm = nameById[r.senderUserId] || "A staff member";
+      const s = new Date(r.startDateTime), e = new Date(r.endDateTime);
+      const f = (t) => t.toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", timeZone: "Asia/Dubai" });
+      const soon = (s - now) / DAY < 3;
+      add({ id: "leave-" + r.id, p: soon ? 1 : 2, cat: "People", ic: "✈", title: `Decide on ${nm}'s ${rName(r.timeOffReasonId)} request`, why: `${f(s)}${f(new Date(e - 1)) !== f(s) ? " – " + f(new Date(e - 1)) : ""}${r.senderMessage ? ` · “${r.senderMessage}”` : ""}. ${soon ? "It starts within 3 days." : "Waiting for a manager."}`, who: [nm], steps: ["Teams → Shifts → Requests → approve or decline", "Add a note if declining"], link: "https://attendance.avaibe.com/#leave", linkText: "See it on the Leave tab" });
+    }
+    // absences without leave (last 7 days) and rostered-but-never-clocked (last 14 days)
+    const cardKey = new Set(L.cards.filter((c) => c.clockInEvent?.dateTime).map((c) => c.userId + "|" + new Date(c.clockInEvent.dateTime).toISOString().slice(0, 10)));
+    const cardDays = (uid, k) => [-1, 0, 1].some((n) => cardKey.has(uid + "|" + new Date(Date.parse(k) + n * DAY).toISOString().slice(0, 10)));
+    const covered = (uid, st, en) => L.off.some((o) => o.userId === uid && o.sharedTimeOff && Date.parse(o.sharedTimeOff.startDateTime) < en && Date.parse(o.sharedTimeOff.endDateTime) > st);
+    const per = {};
+    for (const s of L.shifts) {
+      const uid = s.userId, st = Date.parse(s.sharedShift?.startDateTime), en = Date.parse(s.sharedShift?.endDateTime);
+      if (!uid || !nameById[uid] || isNaN(st) || en > now) continue;
+      const k = new Date(st + 4 * 3600e3).toISOString().slice(0, 10);
+      const x = (per[uid] ||= { rostered: 0, missed: [], recent: [] }); x.rostered++;
+      if (!cardDays(uid, k) && !covered(uid, st, en)) { x.missed.push(k); if (now - en < 7 * DAY) x.recent.push(k); }
+    }
+    for (const [uid, x] of Object.entries(per)) {
+      const nm = nameById[uid];
+      if (x.rostered >= 5 && x.missed.length === x.rostered) add({ id: "never-clocks-" + uid, p: 1, cat: "People", ic: "⏱", title: `${nm} is on the roster but never clocks in`, why: `${x.rostered} shifts in the last two weeks, 0 clock-ins and no leave. Either they work without the time clock or they shouldn't be on the roster. Every day shows as an absence.`, who: [nm], steps: [`Ask ${nm.split(" ")[0]} whether they're working`, "Either get them clocking in, or remove their shifts in Teams Shifts"], link: "https://attendance.avaibe.com/#leave", linkText: "Open attendance", recurring: true });
+      else if (x.recent.length) add({ id: "absent-" + uid + "-" + x.recent.sort().slice(-1)[0], p: 1, cat: "People", ic: "!", title: `${nm} was absent ${x.recent.length} day${x.recent.length > 1 ? "s" : ""} without leave`, why: `Shift ended with no clock-in and no leave request: ${x.recent.sort().map((k) => new Date(k + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short" })).join(", ")}.`, who: [nm], steps: ["Ask what happened", "Use Record leave on the Leave tab if it was leave (e.g. emergency)"], link: "https://attendance.avaibe.com/#leave", linkText: "Record leave" });
+    }
+  }
+
+  /* --- code review --- */
+  const prs = d.github?.prs || [], repo = d.github?.owner || "Kennedy-Group";
+  const revCount = {}; for (const x of prs) for (const r of x.reviewers || []) if (r.toLowerCase() !== (x.login || "").toLowerCase()) revCount[r] = (revCount[r] || 0) + 1;
+  const topRev = Object.entries(revCount).sort((a, b) => b[1] - a[1]).map(([r]) => r);
+  const waiting = prs.filter((x) => !x.closed && !x.merged && !x.draft && !x.firstReview && now - Date.parse(x.created) > 2 * DAY).sort((a, b) => Date.parse(a.created) - Date.parse(b.created));
+  if (waiting.length >= 3) {
+    const oldest = Math.floor((now - Date.parse(waiting[0].created)) / DAY), stale = waiting.filter((x) => now - Date.parse(x.created) > 14 * DAY).length;
+    const authors = [...new Set(waiting.map((x) => personOf.gh((x.login || "").toLowerCase())?.name || x.login))];
+    const revName = topRev[0] ? (personOf.gh(topRev[0].toLowerCase())?.name || topRev[0]) : null;
+    add({ id: "prs-waiting-" + waiting.map((x) => x.n).join("-"), p: 1, cat: "Code", ic: "⇄", title: `Clear ${waiting.length} pull requests nobody has reviewed`, why: `Oldest has waited ${oldest} days${stale ? `; ${stale} are over 2 weeks old and are probably abandoned` : ""}. ${waiting.slice(0, 4).map((x) => "#" + x.n).join(", ")}${waiting.length > 4 ? "…" : ""}.`, who: authors, steps: [stale ? `Close the ${stale} old one${stale > 1 ? "s" : ""} that won't be merged` : "Go through them oldest first", revName ? `Ask ${revName} to review the rest this week` : "Assign a reviewer to the rest", "Agree a rule: every PR reviewed within 2 days"], link: `https://github.com/${repo}/${waiting[0].repo}/pulls?q=is%3Apr+is%3Aopen+review%3Anone+sort%3Acreated-asc`, linkText: "Open unreviewed PRs" });
+  } else for (const x of waiting) {
+    const auth = personOf.gh((x.login || "").toLowerCase())?.name || x.login, days = Math.floor((now - Date.parse(x.created)) / DAY);
+    const rev = topRev.find((r) => r.toLowerCase() !== (x.login || "").toLowerCase());
+    const revName = rev ? (personOf.gh(rev.toLowerCase())?.name || rev) : null;
+    add({ id: "pr-" + x.repo + "-" + x.n, p: days > 4 ? 1 : 2, cat: "Code", ic: "⇄", title: `Get PR #${x.n} reviewed (${days} days waiting)`, why: `“${x.title}” by ${auth}. Nobody has reviewed it, so the work is finished but not shipped.`, who: [auth], steps: [revName ? `Ask ${revName} to review it today` : "Assign a reviewer", "Merge or send back with comments"], link: `https://github.com/${repo}/${x.repo}/pull/${x.n}`, linkText: "Open pull request" });
+  }
+
+  /* --- Jira delivery --- */
+  const overdue = open.filter((i) => i.due && Date.parse(i.due + "T23:59:59+04:00") < now);
+  const hi = overdue.filter((i) => /high|critical|blocker/i.test(i.priority || "")).sort((a, b) => a.due.localeCompare(b.due));
+  for (const i of hi.slice(0, 5)) {
+    const p = i.a && personOf.jira(i.a), dd = Math.floor((now - Date.parse(i.due + "T23:59:59+04:00")) / DAY);
+    add({ id: "overdue-" + i.key, p: 1, cat: "Delivery", ic: "⏰", title: `${i.key} is ${dd} day${dd !== 1 ? "s" : ""} overdue (${i.priority})`, why: `“${i.summary}” · ${i.status} · ${p ? p.name : i.an || "unassigned"}.`, who: [p ? p.name : i.an || "Unassigned"], steps: ["Confirm a new realistic date with the owner", "Update the due date or escalate"], link: `${site}/browse/${i.key}`, linkText: `Open ${i.key}` });
+  }
+  const restOverdue = overdue.length - Math.min(hi.length, 5);
+  if (restOverdue > 0) add({ id: "overdue-rest", p: 2, cat: "Delivery", ic: "⏰", title: `Re-plan ${restOverdue} overdue ticket${restOverdue > 1 ? "s" : ""}`, why: "Past their due date. Stale due dates make it impossible to see what's really late.", steps: ["Open the list", "For each: set a new date, or remove the due date if it doesn't matter"], link: jql("duedate < now() AND statusCategory != Done ORDER BY duedate ASC"), linkText: "Open overdue list", recurring: true });
+
+  const wip = P.map((p) => ({ p, n: open.filter((i) => i.cat === "indeterminate" && i.a && p.jira.has(i.a)).length })).filter((x) => x.n >= 15).sort((a, b) => b.n - a.n);
+  for (const x of wip.slice(0, 3)) add({ id: "wip-" + x.p.key, p: x.n >= 50 ? 1 : 2, cat: "Delivery", ic: "≡", title: `Ask ${x.p.name} to clean up ${x.n} in-progress tickets`, why: "Nobody works on that many at once. Tickets left in progress hide what's actually being done and wreck the speed numbers.", who: [x.p.name], steps: ["Agree on the 3–5 tickets really in progress", "Move the rest back to To Do, or close them"], link: jql(`assignee = "${x.p.jira.values().next().value}" AND statusCategory = "In Progress" ORDER BY updated ASC`), linkText: "Open their in-progress list", recurring: true });
+
+  const un = open.filter((i) => !i.a).length;
+  if (open.length && un / open.length > 0.2) add({ id: "unassigned", p: 2, cat: "Delivery", ic: "⚑", title: `Assign owners to ${un} unowned tickets`, why: `${Math.round(un / open.length * 100)}% of open tickets have nobody responsible. Unowned work doesn't get done.`, steps: ["Start with High priority and bugs", "Assign or close in the next planning session"], link: jql("assignee is EMPTY AND statusCategory != Done ORDER BY priority DESC, created ASC"), linkText: "Open unassigned list", recurring: true });
+
+  const stuck = open.filter((i) => i.cat === "indeterminate" && i.catChanged && now - Date.parse(i.catChanged) > 14 * DAY).length;
+  if (stuck >= 10) add({ id: "stuck", p: 2, cat: "Delivery", ic: "⏸", title: `Clear ${stuck} tickets stuck in progress for 2+ weeks`, why: "No status change in over 14 days: either blocked, forgotten, or already done.", steps: ["Raise them in stand-up", "Close, move back, or note the blocker"], link: jql("statusCategory = \"In Progress\" AND status changed BEFORE -14d ORDER BY updated ASC"), linkText: "Open stuck list", recurring: true });
+
+  /* --- time logging & check-ins --- */
+  const [s14, e14] = [now - 14 * DAY, now];
+  const quiet = [], lowLog = [];
+  for (const p of P.filter((x) => x.ms)) {
+    const m = metricsFor(p, [s14, e14]);
+    if (CONFIG.managers.includes(p.email)) continue;
+    if (m.clockH >= 40 && !m.done && !m.commits && (p.jira.size || p.gh.size)) quiet.push({ p, h: m.clockH });
+    if (m.clockH >= 40 && (p.jira.size) && m.hours / m.clockH < 0.25) lowLog.push({ p, r: m.hours / m.clockH });
+  }
+  for (const x of quiet.slice(0, 3)) add({ id: "quiet-" + x.p.key + "-" + todayKey().slice(0, 7), p: 2, cat: "People", ic: "☕", title: `Check in with ${x.p.name}`, why: `${Math.round(x.h)} h on the clock in 2 weeks but no tickets finished and no code commits recorded. Could be blocked, on non-Jira work, or a tracking gap.`, who: [x.p.name], steps: ["Ask what they're working on and if anything is blocking them", "If it's real work, get it into Jira"], link: "#people", linkText: "See their numbers" });
+  if (lowLog.length >= 2) add({ id: "time-logging-" + todayKey().slice(0, 7), p: 3, cat: "People", ic: "⌚", title: `Ask ${lowLog.length} people to log time in Jira`, why: `${lowLog.map((x) => x.p.name.split(" ")[0]).join(", ")} log under 25% of their clocked hours. Without it, hours per ticket and cost per project can't be trusted.`, who: lowLog.map((x) => x.p.name), steps: ["Remind the team: log time on the ticket when you stop working on it"], link: "#people", linkText: "See the People tab" });
+
+  /* --- account matching --- */
+  const loose = P.filter((p) => !p.ms && (p.jira.size || p.gh.size));
+  if (loose.length) add({ id: "matching-" + loose.map((p) => p.key).sort().join(","), p: 3, cat: "Setup", ic: "⇆", title: `Match ${loose.length} Jira/GitHub account${loose.length > 1 ? "s" : ""} to a person`, why: `${loose.map((p) => p.name).join(", ")} ${loose.length > 1 ? "aren't" : "isn't"} linked to a Microsoft account, so their attendance and Teams activity can't be shown with their work.`, steps: ["Settings → pick the right Jira/GitHub account for each person → Save", "If they're external (no Avaibe account), ignore this"], link: "#settings", linkText: "Open Settings" });
+
+  /* --- dates to watch --- */
+  for (const w of WATCH) {
+    const n = daysUntil(w.date), lead = w.lead || 14;
+    if (n > lead) continue;
+    add({ id: "watch-" + w.id, p: n <= 3 ? 1 : n <= 7 ? 2 : 3, cat: "Deadline", ic: "📅", title: w.title, why: `${n < 0 ? "Overdue since" : n === 0 ? "Due today," : `Due in ${n} day${n > 1 ? "s" : ""},`} ${new Date(w.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}. ${w.why}`, steps: w.steps, link: w.link, linkText: w.linkText });
+  }
+  return items;
+}
+function priState(it) {
+  const s = PR.state.items[it.id]; if (!s) return "open";
+  if (s.until && Date.parse(s.until) < Date.now()) return "open";
+  return s.state;
+}
+async function setPri(id, state, until) {
+  PR.state.items[id] = { state, until: until || null, by: meName(), at: new Date().toISOString() };
+  render();
+  try { await savePriState(); } catch (e) { alert("Couldn't save to SharePoint: " + e.message); }
+}
+function prioritiesView() {
+  const all = priorityItems();
+  const withS = all.map((it) => ({ ...it, st: priState(it) }));
+  const openIt = withS.filter((x) => x.st === "open").sort((a, b) => a.p - b.p);
+  const doneToday = withS.filter((x) => x.st !== "open" && (PR.state.items[x.id]?.at || "").slice(0, 10) === new Date().toISOString().slice(0, 10)).length;
+  const shown = PR.filter === "open" ? openIt : withS.filter((x) => x.st !== "open");
+  const t1 = openIt.filter((x) => x.p === 1).length;
+  const day = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Dubai" });
+  const first = (pca.getActiveAccount()?.name || "").split(" ")[0];
+  const card = (x, i) => `
+    <article class="pri p${x.p} ${x.st !== "open" ? "isdone" : ""}" style="--i:${i}">
+      <div class="pri-l"><span class="pri-ic">${x.ic}</span></div>
+      <div class="pri-m">
+        <div class="pri-tags"><span class="ptag p${x.p}">${P_LABEL[x.p]}</span><span class="ctag">${esc(x.cat)}</span>${x.who?.length ? x.who.slice(0, 3).map((w) => `<span class="wtag">${av({ name: w })}${esc(w)}</span>`).join("") : ""}</div>
+        <h3>${esc(x.title)}</h3>
+        <p>${esc(x.why)}</p>
+        ${x.steps?.length ? `<ol>${x.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
+      </div>
+      <div class="pri-r">
+        ${x.link ? `<a class="btn go" href="${esc(x.link)}" ${x.link.startsWith("#") ? "" : 'target="_blank" rel="noopener"'}>${esc(x.linkText || "Open")} ↗</a>` : ""}
+        ${x.st === "open" ? `<button class="btn ok" data-done="${esc(x.id)}" data-rec="${x.recurring ? 1 : 0}">✓ Done</button>
+          <div class="snz"><button class="btn ghost" data-snz="${esc(x.id)}" data-d="1">Tomorrow</button><button class="btn ghost" data-snz="${esc(x.id)}" data-d="7">Next week</button></div>`
+        : `<span class="small muted">${x.st === "done" ? "Done" : "Snoozed"}${PR.state.items[x.id]?.by ? " by " + esc(PR.state.items[x.id].by.split("@")[0]) : ""}</span><button class="btn ghost" data-undo="${esc(x.id)}">Undo</button>`}
+      </div>
+    </article>`;
+  const groups = [1, 2, 3].map((p) => ({ p, list: shown.filter((x) => x.p === p) })).filter((g) => g.list.length);
+  let i = 0;
+  return `
+    <section class="pri-hero">
+      <div><span class="eyebrow">${day}</span><h2>${first ? `${esc(first)}, here's` : "Here's"} your list</h2>
+        <p>${!openIt.length ? "Nothing needs you right now. 🎉" : t1 ? `<b>${t1}</b> thing${t1 > 1 ? "s" : ""} to do today, then work down the list.` : "Nothing urgent. Work down the list when you have time."}</p></div>
+      <div class="pri-stats">
+        <div><b>${openIt.filter((x) => x.p === 1).length}</b><span>Today</span></div>
+        <div><b>${openIt.filter((x) => x.p === 2).length}</b><span>This week</span></div>
+        <div><b>${openIt.filter((x) => x.p === 3).length}</b><span>When you can</span></div>
+        <div class="ok"><b>${doneToday}</b><span>Done today</span></div>
+      </div>
+    </section>
+    <div class="pri-bar"><div class="seg"><button data-pf="open" class="${PR.filter === "open" ? "on" : ""}">To do (${openIt.length})</button><button data-pf="done" class="${PR.filter === "done" ? "on" : ""}">Done & snoozed (${withS.length - openIt.length})</button></div>
+      <span class="small muted">${PR.live ? "Attendance & leave: live" : PR.liveErr ? "Attendance & leave unavailable: " + esc(PR.liveErr) : "Loading attendance & leave…"} · Work data: ${Math.max(0, Math.round((Date.now() - Date.parse(S.data.generatedAt)) / 60000))} min old · Done/snooze is shared with the other managers</span></div>
+    ${groups.length ? groups.map((g) => `<h2 class="sec pri-h p${g.p}">${P_LABEL[g.p]} <span class="muted small" style="font-weight:500">${P_SUB[g.p]}</span></h2><div class="pri-list">${g.list.map((x) => card(x, i++)).join("")}</div>`).join("")
+      : `<div class="empty-pri">${PR.filter === "open" ? "✓ All clear. New items appear here as the data changes." : "Nothing done or snoozed yet."}</div>`}
+    <p class="small muted" style="margin:18px 4px">How it's ranked: <b>Today</b> = blocking someone, a deadline within 3 days, or staff absence. <b>This week</b> = slows delivery if left. <b>When you can</b> = housekeeping. One-off items stay done; repeating ones (e.g. unassigned tickets) come back after a week if the problem is still there.</p>`;
+}
+function bindPriorities() {
+  document.querySelectorAll("[data-pf]").forEach((b) => b.onclick = () => { PR.filter = b.dataset.pf; render(); });
+  document.querySelectorAll("[data-done]").forEach((b) => b.onclick = () => setPri(b.dataset.done, "done", b.dataset.rec === "1" ? new Date(Date.now() + 7 * DAY).toISOString() : null));
+  document.querySelectorAll("[data-snz]").forEach((b) => b.onclick = () => setPri(b.dataset.snz, "snoozed", new Date(Date.now() + (+b.dataset.d) * DAY).toISOString()));
+  document.querySelectorAll("[data-undo]").forEach((b) => b.onclick = () => { delete PR.state.items[b.dataset.undo]; render(); savePriState().catch((e) => alert("Couldn't save: " + e.message)); });
+}
+
+/* ===== IMPROVE: areas, playbook, notes, learning ===== */
+const IMP_FILE = "improve-state.json";
+const IMP = { state: { snapshots: [], areas: {}, actions: {}, log: [] }, open: null, loaded: false };
+const EVAL_DAYS = 14;
+const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const r1 = (v) => v == null ? null : Math.round(v * 10) / 10;
+
+/* ---- metric calculators over a time window [s,e] (flow) or "now" (snapshot) ---- */
+const IM = {
+  lead([s, e]) { const d = (S.data.jira?.issues || []).filter((i) => (S.subtasks || !i.sub)).map((i) => ({ i, t: doneAt(i) })).filter((x) => x.t && x.t >= s && x.t < e).map((x) => (x.t - Date.parse(x.i.created)) / DAY).filter((x) => x >= 0); return d.length >= 3 ? r1(median(d)) : null; },
+  thru([s, e]) { const n = (S.data.jira?.issues || []).filter((i) => (S.subtasks || !i.sub)).filter((i) => { const t = doneAt(i); return t && t >= s && t < e; }).length; return r1(n / ((e - s) / (7 * DAY))); },
+  review([s, e]) { const h = (S.data.github?.prs || []).filter((x) => { const t = Date.parse(x.created); return t >= s && t < e && x.firstReview; }).map((x) => (Date.parse(x.firstReview) - Date.parse(x.created)) / 3600e3); return h.length >= 2 ? r1(median(h)) : null; },
+  noreview([s, e]) { const m = (S.data.github?.prs || []).filter((x) => x.merged && Date.parse(x.merged) >= s && Date.parse(x.merged) < e); return m.length >= 3 ? Math.round(m.filter((x) => !(x.reviewers || []).length).length / m.length * 100) : null; },
+  bugs([s, e]) { const c = (S.data.jira?.issues || []).filter((i) => !i.sub && Date.parse(i.created) >= s && Date.parse(i.created) < e); return c.length >= 5 ? Math.round(c.filter((i) => /bug/i.test(i.type)).length / c.length * 100) : null; },
+  logging([s, e]) { const h = (S.data.jira?.worklogs || []).filter((w) => Date.parse(w.started) >= s && Date.parse(w.started) < e).reduce((t, w) => t + w.secs, 0) / 3600; const c = (S.data.shifts || []).filter((x) => { const t = Date.parse(x.day + "T12:00:00+04:00"); return t >= s && t < e; }).reduce((t, x) => t + x.workedMs, 0) / 3600e3; return c > 20 ? Math.round(h / c * 100) : null; },
+  breaks([s, e]) { const d = (S.data.shifts || []).filter((x) => { const t = Date.parse(x.day + "T12:00:00+04:00"); return t >= s && t < e; }); return d.length >= 10 ? Math.round(d.filter((x) => x.breakMs > 60 * 60e3).length / d.length * 100) : null; },
+  // snapshot metrics (current state only; history comes from saved snapshots)
+  wip() { const open = (S.data.jira?.issues || []).filter((i) => i.cat === "indeterminate" && i.a && (S.subtasks || !i.sub)); const by = {}; open.forEach((i) => by[i.a] = (by[i.a] || 0) + 1); const v = Object.values(by); return v.length ? r1(median(v)) : null; },
+  unassigned() { const o = (S.data.jira?.issues || []).filter((i) => i.cat !== "done" && (S.subtasks || !i.sub)); return o.length ? Math.round(o.filter((i) => !i.a).length / o.length * 100) : null; },
+  stale() { return (S.data.jira?.issues || []).filter((i) => i.cat === "indeterminate" && (S.subtasks || !i.sub) && i.catChanged && Date.now() - Date.parse(i.catChanged) > 14 * DAY).length; },
+  overdue() { return (S.data.jira?.issues || []).filter((i) => i.cat !== "done" && (S.subtasks || !i.sub) && i.due && Date.parse(i.due + "T23:59:59+04:00") < Date.now()).length; }
+};
+
+/* ---- areas and their playbook ---- */
+const who = (list) => list.length ? list.slice(0, 3).join(", ") : "the team";
+function topBy(fn, n = 3) { return P.filter((p) => p.ms || p.jira.size).map((p) => ({ p, v: fn(p) })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v).slice(0, n).map((x) => x.p.name.split(" ")[0]); }
+const openOf = (p) => (S.data.jira?.issues || []).filter((i) => i.cat !== "done" && i.a && p.jira.has(i.a));
+const AREAS = [
+  { id: "lead", name: "Delivery speed", unit: " days", dir: -1, target: 10, kind: "flow", group: "Speed",
+    what: "Median days from a ticket being created to done (last 14 days).",
+    why: "Long lead times mean customers wait and work piles up half-finished.",
+    play: () => [
+      { k: "split", t: "Split big tickets", d: "Anything estimated over 2 days gets broken into smaller tickets that can be finished on their own." },
+      { k: "wiplimit", t: "Set a WIP limit of 3 per person", d: "Nobody starts a new ticket until one of their 3 in progress is done." },
+      { k: "standup", t: "Run stand-up from the board, right to left", d: "Start with what's closest to done and ask what's needed to finish it, instead of asking each person for a status." },
+      { k: "triage", t: "Weekly 20-minute triage", d: "Every Monday close or park tickets older than 60 days that nobody is going to do." }] },
+  { id: "thru", name: "Throughput", unit: " /week", dir: 1, target: 25, kind: "flow", group: "Speed",
+    what: "Tickets finished per week (last 14 days).",
+    why: "The simplest measure of output. Watch the trend, not single weeks.",
+    play: () => [
+      { k: "finish", t: "\"Stop starting, start finishing\" week", d: "For one week, no new tickets until everything in progress is done or moved back." },
+      { k: "blockers", t: "Track blockers visibly", d: "Add a Blocked status or flag and review blocked tickets daily; unblock before anything else." },
+      { k: "focus", t: "Protect 2 focus hours a day", d: "No meetings 10:00–12:00 IST for developers." }] },
+  { id: "wip", name: "Work in progress per person", unit: " tickets", dir: -1, target: 4, kind: "snap", group: "Flow",
+    what: "Median number of in-progress tickets per person right now.",
+    why: "People juggling many tickets finish each one slower, and the board stops showing what's really happening.",
+    play: () => { const t = topBy((p) => openOf(p).filter((i) => i.cat === "indeterminate").length); return [
+      { k: "cleanup", t: `Board clean-up with ${who(t)}`, d: "15 minutes each: keep the 3–5 tickets really in progress, move the rest back to To Do or close them." },
+      { k: "limit", t: "Agree a WIP limit of 3", d: "Write it into the team's working agreement and point at it in stand-up." },
+      { k: "auto", t: "Return tickets idle 7+ days to To Do", d: "Anything in progress with no update for a week goes back to To Do in the Monday triage." }]; } },
+  { id: "unassigned", name: "Ownership", unit: "%", dir: -1, target: 10, kind: "snap", group: "Flow",
+    what: "Share of open tickets with nobody assigned.",
+    why: "Unowned work doesn't get done and nobody notices it slipping.",
+    play: () => [
+      { k: "planning", t: "Assign in sprint planning", d: "No ticket enters a sprint without an owner." },
+      { k: "intake", t: "One person owns intake", d: "New tickets get an owner within 24 hours, assigned by a named lead." },
+      { k: "purge", t: "Close the unowned backlog", d: "Unassigned tickets older than 90 days get closed. If they matter, someone will reopen them." }] },
+  { id: "stale", name: "Stale work", unit: " tickets", dir: -1, target: 10, kind: "snap", group: "Flow",
+    what: "Tickets in progress with no status change for 14+ days.",
+    why: "These are blocked, forgotten or secretly done, and they hide real progress.",
+    play: () => [
+      { k: "review", t: "Walk the stale list in stand-up", d: "Two minutes per ticket: blocked (say by what), done (close it) or not happening (move back)." },
+      { k: "blocked", t: "Add a Blocked status", d: "Makes blocked work visible instead of sitting in In Progress." },
+      { k: "owner", t: "Lead reviews oldest 10 weekly", d: "A named lead clears the 10 oldest in-progress tickets every Friday." }] },
+  { id: "overdue", name: "Due-date reliability", unit: " tickets", dir: -1, target: 5, kind: "snap", group: "Planning",
+    what: "Open tickets past their due date.",
+    why: "If due dates are routinely missed, nobody trusts them and real deadlines get missed too.",
+    play: () => [
+      { k: "replan", t: "Re-date every overdue ticket", d: "New realistic date, or remove the due date if there isn't a real deadline." },
+      { k: "only-real", t: "Due dates only for real deadlines", d: "Customer or release dates only; everything else is ordered by priority instead." },
+      { k: "warn", t: "Flag 3 days before due", d: "Check this tab's list on Mondays for tickets due this week that aren't moving." }] },
+  { id: "review", name: "Code review speed", unit: " h", dir: -1, target: 24, kind: "flow", group: "Quality",
+    what: "Median hours from opening a pull request to its first review.",
+    why: "Finished code waiting for review is wasted time, and slow reviews push people to merge without review.",
+    play: () => { const r = Object.entries((S.data.github?.prs || []).flatMap((x) => x.reviewers || []).reduce((a, k) => (a[k] = (a[k] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).map(([k]) => personOf.gh(k.toLowerCase())?.name.split(" ")[0] || k); return [
+      { k: "slot", t: "Two daily review slots", d: "Developers review open PRs at the start of the day and after lunch, before starting their own work." },
+      { k: "spread", t: `Spread reviews beyond ${who(r.slice(0, 1))}`, d: "Make sure at least two people can review every area of the code, so one person isn't the bottleneck." },
+      { k: "small", t: "Keep PRs under 400 lines", d: "Small PRs get reviewed faster and better." }]; } },
+  { id: "noreview", name: "Merged without review", unit: "%", dir: -1, target: 10, kind: "flow", group: "Quality",
+    what: "Share of merged pull requests that nobody reviewed.",
+    why: "Unreviewed code is where bugs and security problems slip in.",
+    play: () => [
+      { k: "protect", t: "Require 1 approval on main", d: "GitHub → kutubi-backend-v2 → Settings → Branches → protect main → require 1 approving review." },
+      { k: "selfmerge", t: "No self-merging", d: "Agree that the author never merges their own PR without an approval." }] },
+  { id: "bugs", name: "Bug rate", unit: "%", dir: -1, target: 20, kind: "flow", group: "Quality",
+    what: "Bugs as a share of all new tickets (last 14 days).",
+    why: "A rising bug share means quality problems are eating into new work.",
+    play: () => [
+      { k: "dod", t: "Write a Definition of Done", d: "Tested on staging, reviewed, acceptance criteria checked, before a ticket can move to Done." },
+      { k: "rootcause", t: "Root-cause the top 5 bugs", d: "Each month, for the 5 worst bugs: where did it come from and what check would have caught it?" },
+      { k: "tests", t: "Tests for every bug fix", d: "Every fix includes a test that would have caught the bug." }] },
+  { id: "logging", name: "Time logging", unit: "%", dir: 1, target: 60, kind: "flow", group: "Visibility",
+    what: "Jira hours logged as a share of hours on the clock (last 14 days).",
+    why: "Without it you can't see what work costs, and this dashboard's per-ticket numbers can't be trusted.",
+    play: () => { const low = P.filter((p) => p.jira.size && !CONFIG.managers.includes(p.email)).map((p) => { const m = metricsFor(p, [Date.now() - 14 * DAY, Date.now()]); return { p, r: m.clockH > 20 ? m.hours / m.clockH : 1 }; }).filter((x) => x.r < 0.3).sort((a, b) => a.r - b.r).map((x) => x.p.name.split(" ")[0]); return [
+      { k: "habit", t: `Daily logging habit${low.length ? " for " + who(low) : ""}`, d: "Log time on the ticket when you stop working on it, not at the end of the week." },
+      { k: "eod", t: "End-of-day check in Teams", d: "A 4:30 PM IST reminder in the team chat: \"log today's time\"." },
+      { k: "explain", t: "Explain why it matters", d: "Tell the team it's for planning and quoting, not policing. Logging goes up when people know why." }]; } },
+  { id: "breaks", name: "Break discipline", unit: "%", dir: -1, target: 10, kind: "flow", group: "Attendance",
+    what: "Share of working days where breaks ran over 60 minutes.",
+    why: "Regular overruns cut into working time and are unfair to people who stick to the limit.",
+    play: () => { const t = topBy((p) => (S.data.shifts || []).filter((x) => p.emails.has(x.email) && x.breakMs > 60 * 60e3 && Date.now() - Date.parse(x.day) < 14 * DAY).length); return [
+      { k: "talk", t: `Quiet word with ${who(t)}`, d: "Show them their own numbers from the attendance board; most people don't realise." },
+      { k: "remind", t: "Remind the team of the 60-minute rule", d: "One line in the team chat, no names." }]; } }
+];
+
+/* ---- series, status, score ---- */
+function areaNow(a) { return a.kind === "flow" ? IM[a.id]([Date.now() - 14 * DAY, Date.now()]) : IM[a.id](); }
+function areaSeries(a) {
+  if (a.kind === "flow") { const out = []; for (let w = 7; w >= 0; w--) { const e = Date.now() - w * 7 * DAY; out.push({ t: e, v: IM[a.id]([e - 14 * DAY, e]) }); } return out; }
+  const snaps = IMP.state.snapshots.filter((s) => s.m && s.m[a.id] != null).slice(-60).map((s) => ({ t: Date.parse(s.day + "T12:00:00Z"), v: s.m[a.id] }));
+  return snaps.length ? snaps : [{ t: Date.now(), v: areaNow(a) }];
+}
+const targetOf = (a) => IMP.state.areas[a.id]?.target ?? a.target;
+function status(a, v) {
+  if (v == null) return "nodata";
+  const t = targetOf(a);
+  if (a.dir < 0) return v <= t ? "good" : v <= t * 1.6 + 1 ? "warn" : "bad";
+  return v >= t ? "good" : v >= t * 0.6 ? "warn" : "bad";
+}
+function areaScore(a, v) { if (v == null) return null; const t = targetOf(a) || 1; const r = a.dir < 0 ? t / Math.max(v, 0.01) : v / t; return Math.max(0, Math.min(100, Math.round(r * 100))); }
+function healthScore() { const sc = AREAS.map((a) => areaScore(a, areaNow(a))).filter((x) => x != null); return sc.length ? Math.round(sc.reduce((x, y) => x + y, 0) / sc.length) : null; }
+const better = (a, before, after) => { if (before == null || after == null) return null; if (before === 0 && after === 0) return 0; const ch = (after - before) / Math.max(Math.abs(before), 1) * 100; return a.dir < 0 ? -ch : ch; };
+
+/* ---- learning: snapshot, evaluate actions, auto-adjust targets ---- */
+function learn() {
+  const st = IMP.state, today = new Date().toISOString().slice(0, 10); let changed = false;
+  if (!st.snapshots.some((s) => s.day === today)) {
+    const m = {}; for (const a of AREAS) m[a.id] = areaNow(a); m.health = healthScore();
+    st.snapshots.push({ day: today, m }); st.snapshots = st.snapshots.slice(-400); changed = true;
+  }
+  for (const [id, x] of Object.entries(st.actions)) {
+    if (x.status !== "trying" || Date.now() - Date.parse(x.startedAt) < EVAL_DAYS * DAY) continue;
+    const a = AREAS.find((z) => z.id === id.split(":")[0]); if (!a) continue;
+    const now = areaNow(a), g = better(a, x.baseline, now);
+    x.status = g == null ? "trying" : g >= 10 ? "worked" : g <= -10 ? "worse" : "nochange";
+    if (x.status !== "trying") { x.result = now; x.gain = Math.round(g); x.evaluatedAt = new Date().toISOString(); (x.history ||= []).push({ status: x.status, gain: x.gain, at: x.evaluatedAt });
+      st.log.unshift({ at: x.evaluatedAt, type: "eval", area: a.name, text: `“${x.title}” ${x.status === "worked" ? `worked: ${a.name.toLowerCase()} improved ${x.gain}%` : x.status === "worse" ? `didn't help: ${a.name.toLowerCase()} got ${-x.gain}% worse` : "made no clear difference"} (${fmtV(a, x.baseline)} → ${fmtV(a, now)}).` }); changed = true; }
+  }
+  for (const [id, ar] of Object.entries(st.areas)) {
+    const ad = ar.addressed; if (!ad || ad.evaluatedAt || Date.now() - Date.parse(ad.at) < EVAL_DAYS * DAY) continue;
+    const a = AREAS.find((z) => z.id === id); if (!a) continue; const now = areaNow(a), g = better(a, ad.baseline, now); if (g == null) continue;
+    ad.evaluatedAt = new Date().toISOString(); ad.result = now; ad.gain = Math.round(g);
+    st.log.unshift({ at: ad.evaluatedAt, type: "eval", area: a.name, text: `${a.name}: marked addressed ${new Date(ad.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}, ${g >= 10 ? `improved ${Math.round(g)}%` : g <= -10 ? `got ${-Math.round(g)}% worse; needs another approach` : "no clear change yet; try another action"} (${fmtV(a, ad.baseline)} → ${fmtV(a, now)}).` }); changed = true;
+  }
+  // targets: if on target in each of the last 4 weekly points, tighten by 10% (only after 4 weeks of use)
+  st.firstSeen ||= new Date().toISOString();
+  if (Date.now() - Date.parse(st.firstSeen) >= 28 * DAY) for (const a of AREAS) {
+    const ser = areaSeries(a).filter((x) => x.v != null), t = targetOf(a), ar = (st.areas[a.id] ||= {});
+    if (ser.length < 4 || (ar.targetSetAt && Date.now() - Date.parse(ar.targetSetAt) < 28 * DAY)) continue;
+    const last4 = a.kind === "flow" ? ser.slice(-4) : ser.filter((_, i) => i % 7 === 0).slice(-4);
+    if (last4.length === 4 && last4.every((x) => (a.dir < 0 ? x.v <= t : x.v >= t))) {
+      const nt = a.dir < 0 ? r1(t * 0.9) : r1(t * 1.1);
+      ar.target = nt; ar.targetSetAt = new Date().toISOString(); ar.targetAuto = true;
+      st.log.unshift({ at: ar.targetSetAt, type: "target", area: a.name, text: `${a.name}: on target 4 weeks in a row, so the target moved from ${fmtV(a, t)} to ${fmtV(a, nt)}.` }); changed = true;
+    }
+  }
+  st.log = st.log.slice(0, 80);
+  return changed;
+}
+const fmtV = (a, v) => v == null ? "—" : (Number.isInteger(v) ? v : v.toFixed(1)) + a.unit;
+
+/* rank actions: worked before ↑, no effect ↓, dismissed hidden */
+function rankedActions(a) {
+  return a.play().map((x, i) => { const id = a.id + ":" + x.k, s = IMP.state.actions[id] || {}; const h = s.history || [];
+    const score = 10 - i + h.filter((z) => z.status === "worked").length * 5 - h.filter((z) => z.status !== "worked").length * 3 + (s.status === "trying" ? 20 : 0);
+    return { ...x, id, s, score }; }).filter((x) => x.s.status !== "dismissed").sort((x, y) => y.score - x.score);
+}
+
+/* ---- persistence ---- */
+async function loadImpState(token) {
+  try { const s = await G(`/drives/${S.driveId}/root:/${IMP_FILE}:/content`, token); if (s && s.snapshots) IMP.state = { snapshots: [], areas: {}, actions: {}, log: [], ...s }; } catch (e) { if (e.status !== 404) console.warn("improve state", e); }
+  IMP.loaded = true;
+  if (learn()) saveImp().catch((e) => console.warn("save improve", e));
+}
+async function saveImp() {
+  const token = await getToken();
+  IMP.state.savedAt = new Date().toISOString(); IMP.state.savedBy = meName();
+  await G(`/drives/${S.driveId}/root:/${IMP_FILE}:/content`, token, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(IMP.state) });
+}
+async function impChange(fn, msg) { fn(IMP.state); if (msg) IMP.state.log.unshift({ at: new Date().toISOString(), type: "note", ...msg }); render(); try { await saveImp(); } catch (e) { alert("Couldn't save to SharePoint: " + e.message); } }
+
+/* ---- view ---- */
+function spark(ser, a) {
+  const pts = ser.filter((x) => x.v != null); if (pts.length < 2) return '<svg class="spk" viewBox="0 0 120 32"></svg>';
+  const vs = pts.map((x) => x.v), t = targetOf(a), lo = Math.min(...vs, t), hi = Math.max(...vs, t), sp = hi - lo || 1;
+  const X = (i) => 4 + i * (112 / (pts.length - 1)), Y = (v) => 28 - (v - lo) / sp * 24;
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
+  return `<svg class="spk" viewBox="0 0 120 32"><line x1="2" x2="118" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="tg"/><path d="${d}"/><circle cx="${X(pts.length - 1)}" cy="${Y(vs[vs.length - 1])}" r="2.6"/></svg>`;
+}
+const ST_LABEL = { good: "On track", warn: "Needs attention", bad: "Critical", nodata: "Not enough data" };
+function improveView() {
+  if (!IMP.loaded) return '<div class="center"><p class="muted">Loading…</p></div>';
+  const rows = AREAS.map((a) => { const v = areaNow(a), ser = areaSeries(a), st = status(a, v); const prev = ser.length > 4 ? ser[ser.length - 5].v : null; return { a, v, ser, st, g: better(a, prev, v) }; });
+  const order = { bad: 0, warn: 1, good: 2, nodata: 3 };
+  rows.sort((x, y) => order[x.st] - order[y.st] || (areaScore(x.a, x.v) ?? 999) - (areaScore(y.a, y.v) ?? 999));
+  const hs = healthScore(), hser = IMP.state.snapshots.filter((s) => s.m?.health != null).slice(-30).map((s) => ({ t: s.day, v: s.m.health }));
+  const cnt = (k) => rows.filter((r) => r.st === k).length;
+  const trying = Object.values(IMP.state.actions).filter((x) => x.status === "trying").length;
+  const worked = Object.values(IMP.state.actions).filter((x) => (x.history || []).some((h) => h.status === "worked")).length;
+  const card = (r, i) => { const a = r.a, ar = IMP.state.areas[a.id] || {}, open = IMP.open === a.id, acts = open ? rankedActions(a) : [];
+    return `
+    <article class="imp s-${r.st} ${open ? "open" : ""}" style="--i:${i}">
+      <button class="imp-h" data-ia="${a.id}">
+        <span class="imp-n"><b>${esc(a.name)}</b><small>${esc(a.group)}${ar.addressed && !ar.addressed.evaluatedAt ? " · addressed, checking" : ""}${(ar.notes || []).length ? ` · ${(ar.notes || []).length} note${ar.notes.length > 1 ? "s" : ""}` : ""}</small></span>
+        <span class="imp-v"><b>${fmtV(a, r.v)}</b><small>target ${a.dir < 0 ? "≤" : "≥"} ${fmtV(a, targetOf(a))}${ar.targetAuto ? " (auto)" : ""}</small></span>
+        ${spark(r.ser, a)}
+        <span class="imp-d">${r.g == null || Math.abs(r.g) < 3 ? '<small class="muted">steady</small>' : `<span class="dlt ${r.g > 0 ? "up" : "down"}">${r.g > 0 ? "▲ better" : "▼ worse"} ${Math.abs(Math.round(r.g))}%</span>`}</span>
+        <span class="stp ${r.st}">${ST_LABEL[r.st]}</span><span class="chev">›</span>
+      </button>
+      ${open ? `<div class="imp-b">
+        <div class="imp-why"><p><b>What it measures:</b> ${esc(a.what)}</p><p><b>Why it matters:</b> ${esc(a.why)}</p>
+          <label class="tgt">Target ${a.dir < 0 ? "≤" : "≥"} <input type="number" step="any" value="${targetOf(a)}" data-tgt="${a.id}">${esc(a.unit.trim())} <button class="btn ghost" data-tgts="${a.id}">Save</button></label></div>
+        <div class="imp-cols">
+          <div><h4>Suggested actions <span class="muted small">ranked by what has worked here before</span></h4>
+            ${acts.map((x) => { const h = x.s.history || [], wk = h.filter((z) => z.status === "worked").length, nw = h.length - wk; return `
+            <div class="act ${x.s.status || ""}">
+              <div><b>${esc(x.t)}</b>${wk ? `<span class="lb good">Worked ${wk}×</span>` : ""}${nw ? `<span class="lb">No effect ${nw}×</span>` : ""}<p>${esc(x.d)}</p>
+                ${x.s.status === "trying" ? `<p class="trying">Trying since ${new Date(x.s.startedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · started at ${fmtV(a, x.s.baseline)} · result checked automatically on ${new Date(Date.parse(x.s.startedAt) + EVAL_DAYS * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</p>` : ""}
+                ${["worked", "nochange", "worse"].includes(x.s.status) ? `<p class="res ${x.s.status}">${x.s.status === "worked" ? "✓ Worked" : x.s.status === "worse" ? "✕ Got worse" : "○ No clear change"}: ${fmtV(a, x.s.baseline)} → ${fmtV(a, x.s.result)}</p>` : ""}</div>
+              <div class="act-b">${x.s.status === "trying" ? `<button class="btn ghost" data-astop="${x.id}">Stop</button>` : `<button class="btn ok" data-atry="${x.id}" data-at="${esc(x.t)}">${x.s.status ? "Try again" : "Try this"}</button><button class="btn ghost" data-adis="${x.id}">Not relevant</button>`}</div>
+            </div>`; }).join("") || '<p class="muted small">All suggestions dismissed. <button class="btn ghost" data-areset="' + a.id + '">Show them again</button></p>'}
+          </div>
+          <div><h4>Your notes</h4>
+            <textarea id="note-${a.id}" rows="3" placeholder="What did you do or decide? e.g. 'Agreed WIP limit of 3 in Monday meeting'"></textarea>
+            <div class="nrow"><label><input type="checkbox" id="addr-${a.id}"> I've addressed this</label><button class="btn go" data-note="${a.id}">Add note</button></div>
+            ${ar.addressed ? `<div class="addr">${ar.addressed.evaluatedAt ? (ar.addressed.gain >= 10 ? "✓" : "○") : "⏳"} Addressed ${new Date(ar.addressed.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} by ${esc((ar.addressed.by || "").split("@")[0])} at ${fmtV(a, ar.addressed.baseline)}${ar.addressed.evaluatedAt ? `. After ${EVAL_DAYS} days: ${fmtV(a, ar.addressed.result)} (${ar.addressed.gain >= 0 ? "+" : ""}${ar.addressed.gain}%)` : `. The result is checked automatically after ${EVAL_DAYS} days.`} <button class="btn ghost" data-unaddr="${a.id}">Reopen</button></div>` : ""}
+            <ul class="notes">${(ar.notes || []).slice().reverse().map((n) => `<li><span>${new Date(n.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · ${esc((n.by || "").split("@")[0])}</span>${esc(n.text)}</li>`).join("") || '<li class="muted small">No notes yet.</li>'}</ul>
+          </div>
+        </div></div>` : ""}
+    </article>`; };
+  return `
+    <section class="imp-hero">
+      <div class="hs"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="trk"/><circle cx="60" cy="60" r="50" class="val" style="stroke-dasharray:${(hs || 0) * 3.14} 314"/></svg><div><b>${hs ?? "—"}</b><span>health score</span></div></div>
+      <div><span class="eyebrow">Continuous improvement</span><h2>Where the team can get better</h2>
+        <p>${cnt("bad")} critical · ${cnt("warn")} need attention · ${cnt("good")} on track. ${trying ? `${trying} action${trying > 1 ? "s" : ""} being tried.` : "Pick an action below to start."}</p>
+        <p class="small" style="opacity:.75;margin-top:6px">Score = average of each area against its target (100 = all on target). ${hser.length > 1 ? `Trend over ${hser.length} days: ${hser[0].v} → ${hser[hser.length - 1].v}.` : "The trend builds up from today."}</p></div>
+      <div class="learn"><h4>What the system has learned</h4>${IMP.state.log.filter((l) => l.type !== "note").slice(0, 4).map((l) => `<p><span>${new Date(l.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>${esc(l.text)}</p>`).join("") || `<p class="muted2">Nothing yet. When you try an action or mark an area addressed, it measures the result after ${EVAL_DAYS} days, ranks the actions that worked higher, and raises a target once the team holds it for 4 weeks.${worked ? "" : ""}</p>`}</div>
+    </section>
+    <div class="imp-list">${rows.map(card).join("")}</div>
+    <div class="note"><span>ℹ</span><span>Suggestions come from a built-in playbook, chosen and ranked by your data and by what has worked for this team. Notes, actions and targets are shared with the other managers and saved on the managers-only AvaibeInsights site. These numbers describe how work flows, not how good a person is. Use them to start conversations, not to rank people.</span></div>`;
+}
+function bindImprove() {
+  const q = (s) => document.querySelectorAll(s);
+  q("[data-ia]").forEach((b) => b.onclick = () => { IMP.open = IMP.open === b.dataset.ia ? null : b.dataset.ia; render(); });
+  const A = (id) => AREAS.find((a) => a.id === id.split(":")[0]);
+  q("[data-atry]").forEach((b) => b.onclick = () => { const id = b.dataset.atry, a = A(id); impChange((st) => { const x = (st.actions[id] ||= {}); Object.assign(x, { status: "trying", startedAt: new Date().toISOString(), baseline: areaNow(a), by: meName(), title: b.dataset.at, result: null }); }, { area: a.name, text: `Started trying “${b.dataset.at}”` }); });
+  q("[data-astop]").forEach((b) => b.onclick = () => impChange((st) => { delete st.actions[b.dataset.astop].status; }));
+  q("[data-adis]").forEach((b) => b.onclick = () => impChange((st) => { (st.actions[b.dataset.adis] ||= {}).status = "dismissed"; }));
+  q("[data-areset]").forEach((b) => b.onclick = () => impChange((st) => { for (const [k, v] of Object.entries(st.actions)) if (k.startsWith(b.dataset.areset + ":") && v.status === "dismissed") delete v.status; }));
+  q("[data-tgts]").forEach((b) => b.onclick = () => { const id = b.dataset.tgts, v = parseFloat(document.querySelector(`[data-tgt="${id}"]`).value); if (isNaN(v)) return; impChange((st) => { Object.assign((st.areas[id] ||= {}), { target: v, targetSetAt: new Date().toISOString(), targetAuto: false }); }, { area: A(id).name, text: `Target set to ${v}` }); });
+  q("[data-note]").forEach((b) => b.onclick = () => { const id = b.dataset.note, a = A(id), t = document.getElementById("note-" + id).value.trim(), ad = document.getElementById("addr-" + id).checked; if (!t && !ad) return;
+    impChange((st) => { const ar = (st.areas[id] ||= {}); if (t) (ar.notes ||= []).push({ at: new Date().toISOString(), by: meName(), text: t.slice(0, 1000) }); if (ad) ar.addressed = { at: new Date().toISOString(), by: meName(), baseline: areaNow(a) }; }, { area: a.name, text: (ad ? "Marked addressed. " : "") + t.slice(0, 120) }); });
+  q("[data-unaddr]").forEach((b) => b.onclick = () => impChange((st) => { delete st.areas[b.dataset.unaddr].addressed; }));
 }
 
 /* ===== START ===== */
